@@ -242,17 +242,20 @@ footer a{color:var(--ink-2)}
 .tabs button{font:inherit;font-size:.95rem;font-weight:540;padding:.55em 1em;border-radius:var(--pill);border:1px solid var(--line);background:#fff;color:var(--ink-2);cursor:pointer;transition:all .2s}
 .tabs button:hover{border-color:var(--accent);color:var(--accent-text)}
 .tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}
-.stage{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px;align-items:center;background:linear-gradient(160deg,#eef4ff,#f8fbff);border:1px solid var(--line);border-radius:calc(var(--r) + 6px);padding:clamp(22px,3vw,40px)}
-.stage .step{color:var(--accent-text);font-weight:600;font-size:.9rem;margin-bottom:8px}
-.stage h3{font-size:1.6rem;margin-bottom:16px}
-.stage ul{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:10px}
-.stage li{display:flex;gap:10px;color:var(--ink-2)}.stage li .i{color:var(--accent);margin-top:.22em}
+.stage{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;background:linear-gradient(160deg,#eef4ff,#f8fbff);border:1px solid var(--line);border-radius:calc(var(--r) + 6px);padding:clamp(18px,2.6vw,32px)}
+.stage .info{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) auto;gap:14px 32px;align-items:center}
+.stage .step{color:var(--accent-text);font-weight:600;font-size:.9rem;margin-bottom:4px}
+.stage h3{font-size:1.5rem}
+.stage ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.stage li{display:flex;gap:10px;color:var(--ink-2);font-size:.97rem}.stage li .i{color:var(--accent);margin-top:.22em}
 .tnav{display:flex;gap:10px}.tnav .btn{padding:.65em 1.15em}
-.tnote{margin-top:16px;font-size:.85rem;color:var(--muted)}
-.frame .pic{aspect-ratio:16/10;background:#f3f6fb;display:grid;place-items:center;overflow:hidden}
+.tnote{font-size:.85rem;color:var(--muted);text-align:center}
+.frame{margin:0;width:100%}
+.frame .pic{display:block;aspect-ratio:16/10;background:#f3f6fb;display:grid;place-items:center;overflow:hidden;cursor:zoom-in}
 .frame .pic img{width:100%;height:100%;object-fit:contain;transition:opacity .25s}
 .frame .pic img.fade{opacity:0}
-@media (max-width:900px){.stage{grid-template-columns:1fr}.stage .info{order:2}.tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-inline:-28px;padding-inline:28px}.tabs button{flex:none}}
+@media (max-width:640px){.frame .pic{aspect-ratio:10/11}.stage{padding:14px}}
+@media (max-width:1000px){.stage .info{grid-template-columns:1fr}.tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-inline:-28px;padding-inline:28px}.tabs button{flex:none}}
 
 /* book a demo */
 .book{padding:clamp(72px,10vw,120px) 0;background:var(--sunk);border-top:1px solid var(--line)}
@@ -433,19 +436,21 @@ footer a{color:var(--ink-2)}
     <div class="tabs rise" role="tablist" aria-label="Back office screens"><button type="button" role="tab" id="tab-dashboard" aria-controls="panel-tour" aria-selected="true" data-i="0">Dashboard</button><button type="button" role="tab" id="tab-find" aria-controls="panel-tour" aria-selected="false" data-i="1">Find places</button><button type="button" role="tab" id="tab-contacts" aria-controls="panel-tour" aria-selected="false" data-i="2">Contacts</button><button type="button" role="tab" id="tab-campaigns" aria-controls="panel-tour" aria-selected="false" data-i="3">Follow-ups</button><button type="button" role="tab" id="tab-applicants" aria-controls="panel-tour" aria-selected="false" data-i="4">Applicants</button><button type="button" role="tab" id="tab-homes" aria-controls="panel-tour" aria-selected="false" data-i="5">Homes and beds</button><button type="button" role="tab" id="tab-documents" aria-controls="panel-tour" aria-selected="false" data-i="6">Documents</button><button type="button" role="tab" id="tab-operations" aria-controls="panel-tour" aria-selected="false" data-i="7">Safety</button><button type="button" role="tab" id="tab-phone" aria-controls="panel-tour" aria-selected="false" data-i="8">On your phone</button></div>
     <div class="stage rise" id="panel-tour" role="tabpanel" aria-labelledby="tab-dashboard">
       <div class="info">
+<div class="ihead">
         <p class="step" id="tStep">1 of 9</p>
         <h3 id="tTitle">Your whole operation on one screen</h3>
+        </div>
         <ul id="tList"><li><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span>Contacts, letters, postcards and emails sent</span></li><li><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span>New applications and rent owed</span></li><li><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span>A checklist that walks you through setup</span></li></ul>
         <div class="tnav">
           <button type="button" class="btn btn-g" id="tPrev" aria-label="Previous screen">Back</button>
           <button type="button" class="btn btn-p" id="tNext">Next <svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button>
         </div>
-        <p class="tnote">Sample operator and invented places, shown for the tour.</p>
       </div>
-      <figure class="shot frame"><div class="bar" aria-hidden="true"><span></span><span></span><span></span></div><div class="pic"><img id="tImg" src="img/dashboard.webp" width="1800" height="1125" alt="SHOBO dashboard screen" loading="lazy"></div></figure>
+      <figure class="shot frame"><div class="bar" aria-hidden="true"><span></span><span></span><span></span></div><a class="pic" id="tLink" href="img/tour-dashboard.webp" target="_blank" rel="noopener" aria-label="Open this screen full size"><img id="tImg" src="img/tour-dashboard.webp" width="2000" height="1250" alt="SHOBO dashboard screen" loading="lazy"></a></figure>
+      <p class="tnote">Sample operator and invented places. Tap the screen to see it full size.</p>
     </div>
   </div>
-  <script type="application/json" id="tourData">[{"img": "img/dashboard.webp", "w": 1800, "h": 1125, "t": "Your whole operation on one screen", "b": ["Contacts, letters, postcards and emails sent", "New applications and rent owed", "A checklist that walks you through setup"], "alt": "SHOBO dashboard screen"}, {"img": "img/find-modal.webp", "w": 1400, "h": 1319, "t": "Type a ZIP code, get every referral source", "b": ["Hospitals, treatment, shelters, housing authorities, churches", "Pick the groups you want and the distance", "Mailing addresses, phones and published emails"], "alt": "SHOBO find places screen"}, {"img": "img/contacts.webp", "w": 1800, "h": 1125, "t": "Every contact sorted into groups", "b": ["Corrections, veterans, health care, homeless services and more", "Filter a group and mail it in two clicks", "Download any list to a spreadsheet"], "alt": "SHOBO contacts screen"}, {"img": "img/campaigns.webp", "w": 1800, "h": 1125, "t": "Emails that send themselves", "b": ["Three emails over two weeks for each group", "Written for each kind of referrer, ready to edit", "Replies land in your inbox, sequences stop on their own"], "alt": "SHOBO follow-ups screen"}, {"img": "img/applicants.webp", "w": 1800, "h": 1125, "t": "From first call to moved in", "b": ["New, contacted, interviewed, approved, moved in", "Drag a card to the next step", "Each card opens the full resident file"], "alt": "SHOBO applicants screen"}, {"img": "img/homes.webp", "w": 1800, "h": 1125, "t": "Open beds update everywhere", "b": ["Open and total beds for each home", "Future opening dates for new houses", "Your letters and postcards show the current count"], "alt": "SHOBO homes and beds screen"}, {"img": "img/documents.webp", "w": 1800, "h": 1125, "t": "Paperwork that fills itself in", "b": ["Agreements and forms created at each step", "Residents sign online", "Use your attorney-approved wording as written"], "alt": "SHOBO documents screen"}, {"img": "img/operations.webp", "w": 1800, "h": 1125, "t": "Fire drills and incidents on record", "b": ["Monthly fire-drill reminders for each home", "Log drills, results and who was present", "Incident reports in one place"], "alt": "SHOBO safety screen"}, {"img": "img/phone-dashboard.webp", "w": 700, "h": 1515, "t": "Runs from your phone", "b": ["The full back office in your phone browser", "Check applicants and beds from anywhere", "Nothing to install"], "alt": "SHOBO on your phone screen"}]</script>
+  <script type="application/json" id="tourData">[{"img": "img/tour-dashboard.webp", "w": 2000, "h": 1250, "t": "Your whole operation on one screen", "b": ["Contacts, letters, postcards and emails sent", "New applications and rent owed", "A checklist that walks you through setup"], "alt": "SHOBO dashboard screen", "m": "img/tourm-dashboard.webp"}, {"img": "img/tour-find.webp", "w": 2000, "h": 1250, "t": "Type a ZIP code, get every referral source", "b": ["Hospitals, treatment, shelters, housing authorities, churches", "Pick the groups you want and the distance", "Mailing addresses, phones and published emails"], "alt": "SHOBO find places screen", "m": "img/tourm-find.webp"}, {"img": "img/tour-contacts.webp", "w": 2000, "h": 1250, "t": "Every contact sorted into groups", "b": ["Corrections, veterans, health care, homeless services and more", "Filter a group and mail it in two clicks", "Download any list to a spreadsheet"], "alt": "SHOBO contacts screen", "m": "img/tourm-contacts.webp"}, {"img": "img/tour-campaigns.webp", "w": 2000, "h": 1250, "t": "Emails that send themselves", "b": ["Three emails over two weeks for each group", "Written for each kind of referrer, ready to edit", "Replies land in your inbox, sequences stop on their own"], "alt": "SHOBO follow-ups screen", "m": "img/tourm-campaigns.webp"}, {"img": "img/tour-applicants.webp", "w": 2000, "h": 1250, "t": "From first call to moved in", "b": ["New, contacted, interviewed, approved, moved in", "Drag a card to the next step", "Each card opens the full resident file"], "alt": "SHOBO applicants screen", "m": "img/tourm-applicants.webp"}, {"img": "img/tour-homes.webp", "w": 2000, "h": 1250, "t": "Open beds update everywhere", "b": ["Open and total beds for each home", "Future opening dates for new houses", "Your letters and postcards show the current count"], "alt": "SHOBO homes and beds screen", "m": "img/tourm-homes.webp"}, {"img": "img/tour-documents.webp", "w": 2000, "h": 1250, "t": "Paperwork that fills itself in", "b": ["Agreements and forms created at each step", "Residents sign online", "Use your attorney-approved wording as written"], "alt": "SHOBO documents screen", "m": "img/tourm-documents.webp"}, {"img": "img/tour-operations.webp", "w": 2000, "h": 1250, "t": "Fire drills and incidents on record", "b": ["Monthly fire-drill reminders for each home", "Log drills, results and who was present", "Incident reports in one place"], "alt": "SHOBO safety screen", "m": "img/tourm-operations.webp"}, {"img": "img/phone-dashboard.webp", "w": 700, "h": 1515, "t": "Runs from your phone", "b": ["The full back office in your phone browser", "Check applicants and beds from anywhere", "Nothing to install"], "alt": "SHOBO on your phone screen", "m": "img/phone-dashboard.webp"}]</script>
 </section>
 
 <section class="calc" id="calc">
@@ -688,16 +693,19 @@ document.documentElement.classList.add('js');
   const img = document.getElementById('tImg'), check = document.querySelector('#tList .i').outerHTML;
   let cur = 0;
   const show = i => {
-    cur = (i + T.length) % T.length; const d = T[cur];
+    cur = (i + T.length) % T.length; const d0 = T[cur]; const small = matchMedia('(max-width: 640px)').matches;
+    const d = small ? { ...d0, img: d0.m, w: d0.m === d0.img ? d0.w : 1000, h: d0.m === d0.img ? d0.h : 1100 } : d0;
     tabsEl.forEach((b, j) => b.setAttribute('aria-selected', j === cur));
     document.getElementById('panel-tour').setAttribute('aria-labelledby', tabsEl[cur].id);
     document.getElementById('tStep').textContent = (cur + 1) + ' of ' + T.length;
     document.getElementById('tTitle').textContent = d.t;
     document.getElementById('tList').innerHTML = d.b.map(x => '<li>' + check + '<span>' + x + '</span></li>').join('');
     img.classList.add('fade');
+    document.getElementById('tLink').href = d.img;
     const n = new Image(); n.onload = () => { img.src = d.img; img.width = d.w; img.height = d.h; img.alt = d.alt; img.classList.remove('fade'); }; n.src = d.img;
   };
   tabsEl.forEach((b, j) => b.addEventListener('click', () => show(j)));
+  if (matchMedia('(max-width: 640px)').matches) show(0);
   document.querySelector('.tabs').addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { show(cur + (e.key === 'ArrowRight' ? 1 : -1)); tabsEl[cur].focus(); } });
   document.getElementById('tNext').addEventListener('click', () => show(cur + 1));
   document.getElementById('tPrev').addEventListener('click', () => show(cur - 1));
