@@ -56,6 +56,8 @@ p{margin:0}
 @media (prefers-reduced-transparency:reduce){.nav{background:var(--canvas);backdrop-filter:none}}
 .nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:650;letter-spacing:.06em;font-size:1.05rem}
+.bname{display:flex;flex-direction:column;line-height:1.05}.bname small{font-size:.62rem;font-weight:520;letter-spacing:.02em;color:var(--muted);margin-top:3px;white-space:nowrap}
+.eyebrow{display:inline-block;margin:0 0 18px;padding:.45em .95em;border-radius:14px;background:#eef4ff;border:1px solid #d6e1f2;color:var(--ink-2);font-size:.92rem}.eyebrow b{color:var(--accent-text,#1d4ed8);font-weight:650}
 .mark{width:30px;height:30px;border-radius:9px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:.95rem;font-weight:700;letter-spacing:0}
 .nav ul{list-style:none;display:flex;gap:24px;margin:0 0 0 auto;padding:0}
 .nav .nav-demo{margin-right:-16px}
@@ -359,7 +361,7 @@ footer a{color:var(--ink-2)}
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="SHOBO home"><span class="mark" aria-hidden="true">S</span>SHOBO</a>
+    <a class="brand" href="#top" aria-label="SHOBO, Shared Housing Operator Back Office, home"><span class="mark" aria-hidden="true">S</span><span class="bname">SHOBO<small>Shared Housing Operator Back Office</small></span></a>
     <ul id="navlinks">
       <li><a href="#tour">Live demo</a></li>
       <li><a href="#concerns">Why SHOBO</a></li>
@@ -380,6 +382,7 @@ footer a{color:var(--ink-2)}
 <section class="hero" id="top">
   <div class="wrap">
     <div>
+      <p class="eyebrow"><b>SHOBO</b> stands for <b>Sh</b>ared Housing <b>O</b>perator <b>B</b>ack <b>O</b>ffice</p>
       <h1>The back office that <em>fills your beds.</em></h1>
       <p class="lead">Find referral sources near you, mail and email them, and run your homes from one place.</p>
       <div class="actions">
