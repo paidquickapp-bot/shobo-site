@@ -144,6 +144,7 @@ p{margin:0}
 .price b{font-size:4rem;font-weight:620;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
 .price span{color:var(--muted)}
 .setup{margin-top:8px;color:var(--ink-2)}
+.price .was{color:var(--ink-2);font-size:1.6rem;font-weight:500;margin-right:10px;text-decoration-thickness:2px}.was-s{color:var(--ink-2)}
 .plan ul{list-style:none;padding:0;margin:26px 0 30px;display:grid;grid-template-columns:1fr 1fr;gap:12px 22px}
 .plan li{display:flex;gap:10px;font-size:.97rem}
 .plan li .i{color:var(--accent-text);margin-top:.22em}
@@ -399,7 +400,7 @@ footer a{color:var(--ink-2)}
   <div class="wrap"><div class="row">
     <div><b>Any U.S. ZIP</b><span>Referral lists for your area</span></div>
     <div><b>4 public sources</b><span>Medicare, SAMHSA, HUD and IRS lists</span></div>
-    <div><b>$149 flat</b><span>Every feature, any number of homes</span></div>
+    <div><b>$99 founding price</b><span>Every feature, any number of homes</span></div>
     <div><b>Operator built</b><span>Made inside a working housing business</span></div>
   </div></div>
 </section>
@@ -617,15 +618,10 @@ footer a{color:var(--ink-2)}
       <p class="lead">No per-bed fees and no tiers to outgrow. Try everything free for 7 days.</p>
     </div>
     <div class="plan rise">
-      <div class="founding"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span><b>Founding operator price: $99 a month, locked for 12 months.</b> For our first 10 operators, in exchange for an honest review after 60 days.</span></div>
-      <div class="billing" role="radiogroup" aria-label="Billing">
-        <button type="button" role="radio" aria-checked="true" data-bill="m">Monthly</button>
-        <button type="button" role="radio" aria-checked="false" data-bill="y">Yearly <em>2 months free</em></button>
-      </div>
-      <div class="price" id="pMonthly"><b>$149</b><span>per month</span></div>
-      <div class="price" id="pYearly" hidden><b>$1,490</b><span>per year, about $124 a month</span></div>
+      <div class="founding"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span><b>Founding price for a limited time.</b> Join now and keep $99 a month for as long as you stay with SHOBO.</span></div>
+      <div class="price"><s class="was">$149</s><b>$99</b><span>per month</span></div>
       <p class="trial"><b>7-day free trial.</b> Nothing is charged until day 8. Cancel before then and you pay nothing.</p>
-      <p class="setup">After the trial, a one-time <strong>$99 setup fee</strong>. We set up your logo, colors, homes and first referral list during your trial.</p>
+      <p class="setup">After the trial, a one-time <strong>$50 setup fee</strong> <s class="was-s">$99</s>. We set up your logo, colors, homes and first referral list during your trial.</p>
       <ul>
         <li><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span>Find places for your area</span></li>
         <li><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span>Letters, postcards and email</span></li>
@@ -651,8 +647,7 @@ footer a{color:var(--ink-2)}
       <details><summary>Do the contacts come with emails?<svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></summary><p>Every place comes with a mailing address, and most with a phone number. Emails come in when a place publishes one. SHOBO also checks each place's website for a published email.</p></details>
       <details><summary>What does mail cost?<svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></summary><p>You connect your own PostGrid account and pay them per piece, so you only pay for what you send. SHOBO does the writing, addressing and tracking.</p></details>
       <details><summary>Is there a free trial?<svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></summary><p>Yes. Every plan starts with 7 days free, with every feature. Nothing is charged until day 8, and you can cancel before then by emailing support@getshobo.com.</p></details>
-      <details><summary>What is the founding operator price?<svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></summary><p>Our first 10 operators pay $99 a month instead of $149, locked for 12 months. In return we ask for an honest review after 60 days and permission to share it.</p></details>
-      <details><summary>Can I pay yearly?<svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></summary><p>Yes. The yearly plan is $1,490, which is about two months free compared with paying monthly.</p></details>
+      <details><summary>What is the founding price?<svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></summary><p>For a limited time, new operators pay $99 a month instead of $149, and a $50 setup fee instead of $99. If you join at the founding price, you keep $99 a month for as long as you stay with SHOBO.</p></details>
       <details><summary>Can my house manager use it?<svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></summary><p>Yes. Add staff with their own sign-in. It works in a phone browser, so a house manager can check applicants, beds and residents from the house.</p></details>
       <details><summary>Do you handle residents paid by SSI, VA or a voucher?<svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></summary><p>Yes. Mark how each resident pays and when the money is expected. Residents waiting on approval are flagged, and payments from any source are recorded against their balance.</p></details>
       <details><summary>Does it help with certification?<svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></summary><p>SHOBO keeps the records inspectors usually ask for: signed house agreements, intake, fire drills and incident reports for each home. It does not certify your home; your state or its certifying body does that.</p></details>
@@ -736,7 +731,7 @@ document.documentElement.classList.add('js');
   const beds = document.getElementById('beds'), rent = document.getElementById('rent');
   const money = n => '$' + Math.round(n).toLocaleString('en-US');
   const calc = () => {
-    const b = +beds.value, r = +rent.value, lost = b * r * 12, days = Math.ceil(149 / (r / 30));
+    const b = +beds.value, r = +rent.value, lost = b * r * 12, days = Math.ceil(99 / (r / 30));
     document.getElementById('bedsOut').textContent = b;
     document.getElementById('rentOut').textContent = money(r);
     document.getElementById('lost').textContent = money(lost);
@@ -816,13 +811,6 @@ document.documentElement.classList.add('js');
   document.getElementById('vClose').addEventListener('click', vClose);
   vd.addEventListener('click', e => { if (e.target === vd) vClose(); });
   vd.addEventListener('close', () => vid.pause());
-
-  // Monthly or yearly price
-  document.querySelectorAll('.billing button').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('.billing button').forEach(x => x.setAttribute('aria-checked', x === b));
-    const y = b.dataset.bill === 'y';
-    document.getElementById('pYearly').hidden = !y; document.getElementById('pMonthly').hidden = y;
-  }));
 
   // Help bubble
   const hb = document.getElementById('hbtn'), hp = document.getElementById('hpanel');
