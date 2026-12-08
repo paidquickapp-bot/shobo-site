@@ -355,6 +355,8 @@ footer a{color:var(--ink-2)}
   .js .hero .shot{opacity:0;transform:translateY(36px) rotate(-1.2deg) scale(.98);transition:opacity 1.2s cubic-bezier(.16,1,.3,1) .15s,transform 1.4s cubic-bezier(.16,1,.3,1) .15s}
   .js .hero.ready .shot{opacity:1;transform:none}
 }
+.mbar{display:none}
+@media (max-width:760px){.mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:25;display:flex;justify-content:center;align-items:center;gap:10px;padding:14px 18px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none;box-shadow:0 14px 30px -10px rgba(37,99,235,.7)}.mbar span{font-weight:450;opacity:.85;font-size:.9rem}body{padding-bottom:80px}.help{bottom:84px!important}}
 </style>
 </head>
 <body>
@@ -370,10 +372,11 @@ footer a{color:var(--ink-2)}
       
       <li><a href="#pricing">Pricing</a></li>
       <li><a href="#faq">FAQ</a></li>
+      <li><a href="guide/">Free guide</a></li>
       <li><a href="login.html">Log in</a></li>
     </ul>
     <a class="btn btn-g nav-cta nav-demo" href="#book">Book a demo</a>
-    <a class="btn btn-p nav-cta" href="mailto:hello@getshobo.com?subject=Get%20started%20with%20SHOBO">Start free trial</a>
+    <a class="btn btn-p nav-cta" href="start/">Start free trial</a>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navlinks"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg> Menu</button>
   </div>
 </header>
@@ -384,9 +387,9 @@ footer a{color:var(--ink-2)}
     <div>
       <p class="eyebrow"><b>SHOBO</b> stands for <b>Sh</b>ared Housing <b>O</b>perator <b>B</b>ack <b>O</b>ffice</p>
       <h1>The back office that <em>fills your beds.</em></h1>
-      <p class="lead">Find referral sources near you, mail and email them, and run your homes from one place.</p>
+      <p class="lead">Already open? SHOBO finds the people who send you residents, keeps in touch with them, and runs your homes from one place. Your own website included.</p>
       <div class="actions">
-        <a class="btn btn-p" href="mailto:hello@getshobo.com?subject=Get%20started%20with%20SHOBO">Start your free trial <svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
+        <a class="btn btn-p" href="start/">Start your free trial <svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
         <a class="btn btn-g" href="#tour">Try the live demo</a>
       </div>
       <p class="assure"><span><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>7 days free</span><span><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>No per-bed fees</span><span><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>We set it up for you</span></p>
@@ -427,7 +430,7 @@ footer a{color:var(--ink-2)}
         <ul id="lGroups" class="lgroups"></ul>
         <p class="lex-h">A few of them</p>
         <ul id="lEx" class="lex"></ul>
-        <a class="btn btn-p" href="mailto:hello@getshobo.com?subject=Get%20started%20with%20SHOBO">Mail them with SHOBO <svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
+        <a class="btn btn-p" href="start/">Mail them with SHOBO <svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
       </div>
     </div>
   </div>
@@ -568,6 +571,7 @@ footer a{color:var(--ink-2)}
       <article class="cell c5 rise">
         <h3>Your name on everything</h3>
         <ul>
+          <li><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span>Your own website for your homes</span></li>
           <li><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span>Your logo, colors and prices</span></li>
           <li><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span>Letters signed by you</span></li>
           <li><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span>Works on your phone</span></li>
@@ -591,6 +595,7 @@ footer a{color:var(--ink-2)}
           <tr><td>Prints and mails letters and postcards</td><td class="c us yes"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span class="sr-only">Yes</span></td><td class="c no"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z"/></svg><span class="sr-only">No</span></td></tr>
           <tr><td>Follow-up emails written for each kind of referrer</td><td class="c us yes"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span class="sr-only">Yes</span></td><td class="c no"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z"/></svg><span class="sr-only">No</span></td></tr>
           <tr><td>Results by referral group</td><td class="c us yes"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span class="sr-only">Yes</span></td><td class="c no"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z"/></svg><span class="sr-only">No</span></td></tr>
+          <tr><td>Comes with a website for your homes</td><td class="c us yes"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span class="sr-only">Yes</span></td><td class="c no"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z"/></svg><span class="sr-only">No</span></td></tr>
           <tr><td>Applicant board and intake</td><td class="c us yes"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span class="sr-only">Yes</span></td><td class="c yes"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span class="sr-only">Yes</span></td></tr>
           <tr><td>Rent, deposits and online signatures</td><td class="c us yes"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span class="sr-only">Yes</span></td><td class="c yes"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span class="sr-only">Yes</span></td></tr>
           <tr><td>Built for all shared housing, not only sober living</td><td class="c us yes"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span class="sr-only">Yes</span></td><td class="c no"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z"/></svg><span class="sr-only">No</span></td></tr>
@@ -634,9 +639,10 @@ footer a{color:var(--ink-2)}
         <li><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span>Online signatures</span></li>
         <li><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span>Shared inbox for replies</span></li>
         <li><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span>Your branding throughout</span></li>
+        <li><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span>Your own website</span></li>
       </ul>
-      <a class="btn btn-p" href="mailto:hello@getshobo.com?subject=Get%20started%20with%20SHOBO">Start your free trial <svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
-      <p class="fine">Mail is printed and sent by PostGrid and billed to your own PostGrid account per piece. Email sends through your own Resend account, free up to 3,000 emails a month.</p>
+      <a class="btn btn-p" href="start/">Start your free trial <svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
+      <p class="fine">We connect your mail and email for you during setup. You pay those services directly: letters and postcards by the piece, and email free up to 3,000 a month. A domain name for your website is at cost plus $3.</p>
     </div>
   </div>
 </section>
@@ -654,7 +660,8 @@ footer a{color:var(--ink-2)}
       <details><summary>Can my house manager use it?<svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></summary><p>Yes. Add staff with their own sign-in. It works in a phone browser, so a house manager can check applicants, beds and residents from the house.</p></details>
       <details><summary>Do you handle residents paid by SSI, VA or a voucher?<svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></summary><p>Yes. Mark how each resident pays and when the money is expected. Residents waiting on approval are flagged, and payments from any source are recorded against their balance.</p></details>
       <details><summary>Does it help with certification?<svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></summary><p>SHOBO keeps the records inspectors usually ask for: signed house agreements, intake, fire drills and incident reports for each home. It does not certify your home; your state or its certifying body does that.</p></details>
-      <details><summary>How fast can I start?<svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></summary><p>After you sign up, we set up your back office with your logo, colors, homes and first referral list. Then you can mail your first letters.</p></details>
+      <details><summary>Does SHOBO come with a website?<svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></summary><p>Yes. Every plan includes a professional website for your housing business, like <a href="https://nonipathways.com" target="_blank" rel="noopener">nonipathways.com</a>. Pick a look and colors, and we add your logo, your homes, photos and open beds, with a way for residents and case managers to reach you. Use a domain name you already own, or we buy one for you at cost plus $3.</p></details>
+      <details><summary>How fast can I start?<svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></summary><p>After you sign up, we set up your back office with your logo, colors, homes, website and first referral list. Then you can mail your first letters.</p></details>
       <details><summary>Is my residents' information private?<svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></summary><p>Each operator has their own private back office. Only the people you add as staff can sign in.</p></details>
     </div>
   </div>
@@ -672,16 +679,12 @@ footer a{color:var(--ink-2)}
         <li><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span>No pressure, just a look</span></li>
       </ul>
     </div>
-    <form class="bform rise" id="bookForm" novalidate>
-      <div class="bcal"><span>Pick a time yourself</span><a class="btn btn-p" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3rMPTrenf2ZQd1231jYtnu7gzlhZQHByhMbPwAmQIVmVQwGARrteCrBrH5ZlSJb4gYCSj641Hc" target="_blank" rel="noopener">Open the calendar</a></div><p class="fine">Or send your details and we will reach out.</p>
-      <div class="two"><label>Your name<input name="name" required autocomplete="name"></label><label>Business name<input name="biz" autocomplete="organization"></label></div>
-      <div class="two"><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Phone<input name="phone" type="tel" autocomplete="tel"></label></div>
-      <div class="two"><label>ZIP code<input name="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code"></label>
-        <label>How many homes?<select name="homes"><option>Planning my first</option><option selected>1</option><option>2 to 4</option><option>5 or more</option></select></label></div>
-      <label>Best time to talk<select name="when"><option>Weekday morning</option><option>Weekday afternoon</option><option>Weekday evening</option><option>Saturday</option></select></label>
-      <button class="btn btn-p" type="submit">Request my demo <svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button>
-      <p class="fine" id="bookMsg">This opens your email app with your request filled in, addressed to hello@getshobo.com.</p>
-    </form>
+    <div class="bform rise" id="bookForm">
+      <div class="bcal"><span>Pick a time yourself</span><a class="btn btn-p" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3rMPTrenf2ZQd1231jYtnu7gzlhZQHByhMbPwAmQIVmVQwGARrteCrBrH5ZlSJb4gYCSj641Hc" target="_blank" rel="noopener">Open the calendar</a></div>
+      <p class="fine">Pick any open time and you get a calendar invite right away. Demo hours: weekdays 11am to 2pm and 4 to 8pm, weekends 11am to 6pm (Eastern).</p>
+      <div class="bcal"><span>Rather try it yourself first?</span><a class="btn btn-g" href="start/">Start your free trial</a></div>
+      <p class="fine">Questions first? Email <a href="mailto:hello@getshobo.com">hello@getshobo.com</a> and an operator will write back.</p>
+    </div>
   </div>
 </section>
 
@@ -689,7 +692,7 @@ footer a{color:var(--ink-2)}
   <div class="wrap rise">
     <h2>Fill your beds through the people who already refer.</h2>
     <div class="actions" style="display:flex;gap:12px;flex-wrap:wrap">
-      <a class="btn btn-p" href="mailto:hello@getshobo.com?subject=Get%20started%20with%20SHOBO">Start your free trial <svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
+      <a class="btn btn-p" href="start/">Start your free trial <svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
       <a class="btn btn-g" href="#book">Book a demo</a>
     </div>
   </div>
@@ -699,9 +702,10 @@ footer a{color:var(--ink-2)}
 <footer>
   <div class="wrap">
     <span>&copy; 2026 SHOBO is a service of Clear Learning Solutions, LLC, North Charleston, South Carolina</span>
-    <span><a href="terms.html">Terms</a> &nbsp; <a href="privacy.html">Privacy</a> &nbsp; <a href="login.html">Log in</a> &nbsp; <a href="mailto:hello@getshobo.com">hello@getshobo.com</a></span>
+    <span><a href="guide/">Free guide: The Full House Playbook</a> &nbsp; <a href="https://www.youtube.com/@IndependentLivingOwnersHub" target="_blank" rel="noopener">YouTube</a> &nbsp; <a href="terms.html">Terms</a> &nbsp; <a href="privacy.html">Privacy</a> &nbsp; <a href="login.html">Log in</a> &nbsp; <a href="mailto:hello@getshobo.com">hello@getshobo.com</a></span>
   </div>
 </footer>
+<a class="mbar" href="start/">Start your free trial <span>7 days free</span></a>
 
 
 <dialog class="vdlg" id="vDlg" aria-label="SHOBO demo video">
@@ -764,19 +768,6 @@ document.documentElement.classList.add('js');
   document.querySelector('.tabs').addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { show(cur + (e.key === 'ArrowRight' ? 1 : -1)); tabsEl[cur].focus(); } });
   document.getElementById('tNext').addEventListener('click', () => show(cur + 1));
   document.getElementById('tPrev').addEventListener('click', () => show(cur - 1));
-
-  // Demo request: until a booking service is connected, open an email with the details filled in.
-  const f = document.getElementById('bookForm');
-  f.addEventListener('submit', e => {
-    e.preventDefault();
-    const v = Object.fromEntries(new FormData(f));
-    let ok = true;
-    ['name','email'].forEach(k => { const el = f.elements[k]; const bad = !el.value.trim() || (k === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value)); el.setAttribute('aria-invalid', bad); if (bad) ok = false; });
-    if (!ok) { document.getElementById('bookMsg').textContent = 'Please add your name and a valid email.'; return; }
-    const body = 'Name: ' + v.name + '\nBusiness: ' + v.biz + '\nEmail: ' + v.email + '\nPhone: ' + v.phone + '\nZIP code: ' + v.zip + '\nHomes: ' + v.homes + '\nBest time: ' + v.when;
-    location.href = 'mailto:hello@getshobo.com?subject=' + encodeURIComponent('SHOBO demo request: ' + (v.biz || v.name)) + '&body=' + encodeURIComponent(body);
-    document.getElementById('bookMsg').textContent = 'Your email app should open now. Press send and we will get back to you to set a time.';
-  });
 
   // Free ZIP lookup: asks the SHOBO server how many referral sources are near a ZIP.
   const lf = document.getElementById('lookForm'), lmsg = document.getElementById('lookMsg'), lres = document.getElementById('lookRes');
