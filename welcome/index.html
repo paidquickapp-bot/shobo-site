@@ -26,7 +26,22 @@ li{display:flex;gap:14px;align-items:flex-start}
 a.l{color:var(--accent-text);font-weight:600}
 footer{text-align:center;font-size:.85rem;color:var(--muted);padding-bottom:36px}
 @media (max-width:560px){.card{padding:30px 22px}h1{font-size:1.6rem}}
+.confirm{margin:18px 0 6px;padding:16px;border:1px solid var(--line);border-radius:16px;background:#f8fbff}
 </style>
+<script>
+  (function (s, e, n, d, er) {
+    s['Sender'] = er;
+    s[er] = s[er] || function () {
+      (s[er].q = s[er].q || []).push(arguments)
+    }, s[er].l = 1 * new Date();
+    var a = e.createElement(n),
+        m = e.getElementsByTagName(n)[0];
+    a.async = 1;
+    a.src = d;
+    m.parentNode.insertBefore(a, m)
+  })(window, document, 'script', 'https://cdn.sender.net/accounts_resources/universal.js', 'sender');
+  sender('147a3d33ff5767')
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -35,6 +50,9 @@ footer{text-align:center;font-size:.85rem;color:var(--muted);padding-bottom:36px
     <div class="ok"><svg width="28" height="28" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 8.5l3 3 7-7"/></svg></div>
     <h1>You're all set. Welcome to SHOBO!</h1>
     <p>Thank you. Your payment went through, and Stripe is emailing your receipt now.</p>
+    <div class="confirm">
+      <div style="text-align:left" class="sender-form-field" data-sender-form-id="f6e48306a0b711c0Xxy"></div>
+    </div>
     <ol>
       <li><span class="n">1</span><span>We email you within one business day to get started.</span></li>
       <li><span class="n">2</span><span>Reply with your logo (if you have one), your home addresses, and a domain name if you own one.</span></li>
