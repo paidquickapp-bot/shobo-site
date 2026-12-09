@@ -72,20 +72,28 @@ p{margin:0}
 .bname{display:flex;flex-direction:column;line-height:1.05}.bname small{font-size:.62rem;font-weight:520;letter-spacing:.02em;color:var(--muted);margin-top:3px;white-space:nowrap}
 .eyebrow{display:inline-block;margin:0 0 18px;padding:.45em .95em;border-radius:14px;background:#eef4ff;border:1px solid #d6e1f2;color:var(--ink-2);font-size:.92rem}.eyebrow b{color:var(--accent-text,#1d4ed8);font-weight:650}
 .mark{width:30px;height:30px;border-radius:9px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:.95rem;font-weight:700;letter-spacing:0}
-.nav ul{list-style:none;display:flex;gap:24px;margin:0 0 0 auto;padding:0}
-.nav .nav-demo{margin-right:-16px}
-@media (max-width:1100px){.nav .nav-demo{display:none}}
-.nav ul a{text-decoration:none;color:var(--ink-2);font-size:.95rem}
+.nav ul{list-style:none;display:flex;align-items:center;gap:26px;margin:0 0 0 auto;padding:0}
+.nav ul a{text-decoration:none;color:var(--ink-2);font-size:.95rem;font-weight:500;white-space:nowrap;padding:6px 0}
 .nav ul a:hover{color:var(--ink)}
+.nav ul .login{padding-left:22px;border-left:1px solid var(--line)}
+.nav .m-only{display:none}
+.nav .wrap>.btn{white-space:nowrap}
+.nav .nav-demo{margin-right:-16px}
+@media (max-width:1180px){.nav .nav-demo{display:none}.nav .bname small{display:none}}
 .nav .btn{padding:.6em 1.1em;font-size:.95rem}
 .menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:var(--pill);color:var(--ink);padding:8px 12px;font:inherit;align-items:center;gap:6px}
-@media (max-width:860px){
+@media (max-width:960px){
   .nav ul,.nav .nav-cta{display:none}
+  .nav .bname small{display:block}
   .menu-btn{display:inline-flex}
-  .nav.open ul{display:flex;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--canvas);border-bottom:1px solid var(--line);padding:8px 28px 18px}
-  .nav.open ul a{display:block;padding:12px 0;font-size:1.05rem}
-  .nav.open .nav-cta{display:inline-flex;position:absolute;top:auto}
+  .nav.open ul{display:flex;position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--canvas);border-bottom:1px solid var(--line);box-shadow:0 18px 30px -18px rgba(15,23,42,.25);padding:6px 28px 16px}
+  .nav.open ul li{border-bottom:1px solid var(--line)}
+  .nav.open ul li:last-child{border-bottom:0}
+  .nav.open ul .login{padding-left:0;border-left:0}
+  .nav .m-only{display:block}
+  .nav.open ul a{display:block;padding:14px 0;font-size:1.05rem}
 }
+@media (max-width:420px){.nav .bname small{display:none}}
 
 /* hero */
 .hero{padding:clamp(48px,7vw,88px) 0 64px;overflow:hidden;background:radial-gradient(55% 65% at 80% 45%,rgba(37,99,235,.16),transparent 70%),radial-gradient(45% 55% at 5% 0%,rgba(56,189,248,.14),transparent 70%),linear-gradient(180deg,#eef4ff 0%,#fff 100%)}
@@ -380,14 +388,13 @@ footer a{color:var(--ink-2)}
     <a class="brand" href="#top" aria-label="SHOBO, Shared Housing Operator Back Office, home"><span class="mark" aria-hidden="true">S</span><span class="bname">SHOBO<small>Shared Housing Operator Back Office</small></span></a>
     <ul id="navlinks">
       <li><a href="#tour">Live demo</a></li>
-      <li><a href="#concerns">Why SHOBO</a></li>
-      <li><a href="#how">How it works</a></li>
       <li><a href="#features">Features</a></li>
-      
       <li><a href="#pricing">Pricing</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="guide/">Free guide</a></li>
-      <li><a href="login.html">Log in</a></li>
+      <li class="m-only"><a href="#book">Book a demo</a></li>
+      <li class="m-only"><a href="start/" style="color:var(--accent);font-weight:600">Start free trial</a></li>
+      <li class="login"><a href="login.html">Log in</a></li>
     </ul>
     <a class="btn btn-g nav-cta nav-demo" href="#book">Book a demo</a>
     <a class="btn btn-p nav-cta" href="start/">Start free trial</a>
