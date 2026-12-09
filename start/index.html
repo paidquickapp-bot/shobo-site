@@ -74,6 +74,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 footer a{color:var(--muted)}
 .paynow{margin:14px 0 4px;font-size:.95rem;font-weight:600}.paynow a{color:var(--accent-text)}.paynow .fine{font-weight:400}
 .trialnote{color:var(--ink-2);margin:-4px 0 16px;font-size:.97rem;max-width:60ch}
+
+.sdlg{border:0;border-radius:22px;padding:0;max-width:520px;width:calc(100% - 32px);box-shadow:0 30px 80px -20px rgba(15,23,42,.45)}
+.sdlg::backdrop{background:rgba(15,23,42,.55)}
+.sdlg .in{padding:30px 28px 26px;font-size:1.08rem;line-height:1.55;color:#14202b}
+.sdlg .ok{width:56px;height:56px;border-radius:50%;background:#e7f6ee;color:#15803d;display:grid;place-items:center;font-size:30px;font-weight:800;margin-bottom:12px}
+.sdlg h2{margin:0 0 10px;font-size:1.6rem;line-height:1.2;text-transform:none;letter-spacing:-.01em;color:#14202b;font-weight:700}
+.sdlg ol{margin:12px 0 14px;padding-left:1.3em}.sdlg li{margin:6px 0}
+.sdlg .help{background:#f3f7fd;border-radius:14px;padding:12px 14px;font-size:1rem}
+.sdlg .help a{color:#1d4ed8;font-weight:700}
+.sdlg button{margin-top:16px;width:100%;font:inherit;font-weight:700;font-size:1.05rem;background:#1d4ed8;color:#fff;border:0;border-radius:999px;padding:14px;cursor:pointer}
 </style>
 <script>
   (function (s, e, n, d, er) {
@@ -154,5 +164,39 @@ footer a{color:var(--muted)}
 <footer><div class="wrap"><span>&copy; <span class="yr">2026</span> SHOBO is a service of Clear Learning Solutions, LLC, North Charleston, South Carolina</span><span><a href="../">Home</a> · <a href="../#pricing">Pricing</a> · <a href="../terms.html">Terms</a> · <a href="../privacy.html">Privacy</a> · <a href="https://billing.stripe.com/p/login/14AcN6dbg5m9c1N8rFds400">Manage billing</a> · <a href="mailto:hello@getshobo.com">hello@getshobo.com</a></span></div></footer>
 <script>document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear()})</script>
 <script src="/js/attr.js" defer></script>
+<dialog class="sdlg" id="signupDone" aria-labelledby="sdTitle">
+  <div class="in">
+    <div class="ok" aria-hidden="true">&#10003;</div>
+    <h2 id="sdTitle">You're in<span id="sdName"></span>! Check your email.</h2>
+    <p>We just sent an email to <b id="sdEmail">you</b>.</p>
+    <ol>
+      <li>Open the email from <b>SHOBO</b>.</li>
+      <li>Click the button and answer a few short questions about your homes. We use them to build your website and back office.</li>
+      <li>Hit <b>Submit</b>. In about 3 minutes you'll get a second email with your sign-in.</li>
+    </ol>
+    <p class="help">Don't see it? Check your <b>junk or spam</b> folder. Still nothing after 5 minutes? Email us at <a href="mailto:hello@getshobo.com?subject=I%20did%20not%20get%20my%20SHOBO%20setup%20email">hello@getshobo.com</a> and we'll help right away.</p>
+    <button type="button" id="sdClose" autofocus>Got it</button>
+  </div>
+</dialog>
+<script>
+(function () {
+  var d = document.getElementById('signupDone');
+  function show(det) {
+    if (!d || d.open) return;
+    if (det && det.first) document.getElementById('sdName').textContent = ', ' + det.first.split(' ')[0];
+    if (det && det.email) document.getElementById('sdEmail').textContent = det.email;
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+  }
+  var API = 'https://shobo-setup.onrender.com'; // the setup robot
+  function tellRobot(det) {
+    var f = det.fields || {};
+    var body = { email: det.email, first: f.firstname || det.first || '', last: f.lastname || '', phone: f.phone || '', business: f['{$business_name}'] || '', zip: f['{$zip_code}'] || '' };
+    var go = function (n) { fetch(API + '/api/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true }).catch(function () { if (n < 2) setTimeout(function () { go(n + 1); }, 3000); }); };
+    if (body.email) go(0);
+  }
+  window.addEventListener('shobo:signup', function (e) { if (!e.detail || e.detail.form === 'sign_up') { tellRobot(e.detail || {}); show(e.detail); } });
+  document.getElementById('sdClose').onclick = function () { d.close ? d.close() : d.removeAttribute('open'); };
+})();
+</script>
 </body>
 </html>

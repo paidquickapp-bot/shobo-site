@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MG4HMEMK1S"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MG4HMEMK1S');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Set up your back office | SHOBO</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+@font-face{font-family:Geist;src:url(../fonts/Geist-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#0b1b3a;--ink-2:#3b4a68;--muted:#5f6e8a;--line:#e1e8f4;--accent:#2563eb;--accent-text:#1d4ed8;--soft:#eef4ff;--shadow:0 30px 70px -32px rgba(23,52,120,.35),0 2px 6px rgba(23,52,120,.08)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;background:radial-gradient(45% 55% at 85% 0%,rgba(37,99,235,.10),transparent 70%),#f7f9fd;min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:650;letter-spacing:.06em;color:var(--ink)}
+.mark{width:30px;height:30px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;letter-spacing:0}
+.help-link{font-size:.95rem;color:var(--ink-2)}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:30px 28px;margin:6px 0 40px}
+@media(max-width:560px){.card{padding:24px 18px;border-radius:18px}}
+.steps{font-size:.95rem;color:var(--muted);margin:0 0 8px}
+.bar{height:8px;background:#e6edf8;border-radius:99px;overflow:hidden;margin-bottom:22px}.bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
+h1{font-size:clamp(1.7rem,4.5vw,2.3rem);letter-spacing:-.025em;line-height:1.15;margin:0 0 8px;font-weight:650}
+.lead{color:var(--ink-2);margin:0 0 20px}
+label{display:block;font-weight:600;margin:0 0 6px}
+.f{margin-bottom:18px}.hint{font-weight:400;color:var(--muted);font-size:.92rem}
+input[type=text],input[type=tel],input[type=email],input[type=number],select,textarea{width:100%;font:inherit;font-size:19px;padding:13px 14px;border:2px solid #c7d3e6;border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:4px solid #f59e0b;outline-offset:2px;border-color:var(--accent)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.row3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+@media(max-width:560px){.row2,.row3{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font:inherit;font-size:17px;padding:11px 15px;border-radius:999px;border:2px solid #c7d3e6;background:#fff;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip[aria-pressed=true]::before{content:"\2713  "}
+.nav-btns{display:flex;gap:12px;margin-top:26px}
+.btn{font:inherit;font-weight:650;font-size:19px;padding:15px 26px;border-radius:999px;border:0;cursor:pointer}
+.btn-p{background:var(--accent);color:#fff;flex:1}.btn-g{background:#fff;color:var(--ink);border:2px solid #c7d3e6}
+.err{color:#b42318;font-weight:600;margin:14px 0 0}
+.agree{display:flex;gap:12px;align-items:flex-start;background:#fff8e6;border:1px solid #f3d38a;border-radius:14px;padding:14px;font-size:17px}
+.agree input{width:26px;height:26px;margin-top:2px;flex:none}
+.center{text-align:center}
+.spin{width:64px;height:64px;border-radius:50%;border:6px solid #dbe6f7;border-top-color:var(--accent);animation:sp 1s linear infinite;margin:10px auto 18px}@keyframes sp{to{transform:rotate(360deg)}}
+.big-ok{width:72px;height:72px;border-radius:50%;background:#e7f6ee;color:#15803d;display:grid;place-items:center;font-size:40px;font-weight:800;margin:6px auto 16px}
+.tip{background:var(--soft);border-radius:14px;padding:14px 16px;font-size:16px;color:var(--ink-2);margin-top:18px}
+.tip a{color:var(--accent-text);font-weight:650}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav"><a class="brand" href="/"><span class="mark">S</span>SHOBO</a><a class="help-link" href="mailto:hello@getshobo.com">Need help?</a></div>
+  <main class="card" id="card" aria-live="polite"><p class="center">Loading your setup&hellip;</p></main>
+</div>
+<script>
+(function () {
+  // The setup robot's address. Change it here if the robot moves.
+  var API = 'https://shobo-setup.onrender.com';
+  var token = new URLSearchParams(location.search).get('t') || '';
+  var card = document.getElementById('card'), A = {}, step = 0, first = '';
+  var SERVES = { men: 'Men', women: 'Women', seniors: 'Seniors', veterans: 'Veterans', reentry: 'People coming home from prison or jail', recovery: 'People in recovery', workers: 'Working adults', fixed: 'People on SSI, SSDI or a fixed income', young: 'Young adults starting out' };
+  var INCLUDES = { utilities: 'Utilities included', wifi: 'Wi-Fi included', laundry: 'Laundry in the home', furnished: 'Furnished rooms', private: 'Private rooms available', shared: 'Shared rooms at a lower price', kitchen: 'Full kitchen', bus: 'Near a bus line', parking: 'Parking', help: 'Help with ID, benefits and jobs', rides: 'Rides to work and appointments' };
+  var RULES = { sober: 'Drug and alcohol free', curfew: 'Curfew at night', guests: 'No overnight guests', income: 'Must have income to pay rent', smoking: 'No smoking inside', chores: 'Everyone helps with chores', respect: 'Respect your housemates' };
+  var STATES = 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ');
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function val(k) { return esc(A[k] || ''); }
+  function input(k, label, type, hint, attrs) { return '<div class="f"><label for="q_' + k + '">' + label + (hint ? ' <span class="hint">' + hint + '</span>' : '') + '</label><input id="q_' + k + '" data-k="' + k + '" type="' + (type || 'text') + '" value="' + val(k) + '" ' + (attrs || '') + '></div>'; }
+  function chips(k, map) { var on = (A[k] || '').split(','); return '<div class="chips" data-chips="' + k + '">' + Object.keys(map).map(function (c) { return '<button type="button" class="chip" data-c="' + c + '" aria-pressed="' + (on.indexOf(c) > -1) + '">' + esc(map[c]) + '</button>'; }).join('') + '</div><p class="hint" style="margin-top:8px">Tap all that fit. Tap again to undo.</p>'; }
+
+  var STEPS = [
+    { t: function () { return 'Hi' + (first ? ' ' + esc(first) : '') + '! Tell us about your business.'; }, lead: 'This goes on your website, letters and postcards.',
+      body: function () { return input('business', 'Business name', 'text', '', 'placeholder="Example: Sunrise Shared Homes" autocomplete="organization"') + input('phone', 'Phone number people should call', 'tel', '', 'placeholder="904-555-0148" autocomplete="tel"') + input('contact_email', 'Email people should use', 'email', '', 'autocomplete="email"'); } },
+    { t: function () { return 'Where is your business?'; }, lead: 'We use this to find referral places near you and for the return address on your mail.',
+      body: function () { return input('street', 'Street address', 'text', '(optional)', 'autocomplete="address-line1"') + '<div class="row3">' + input('city', 'City', 'text', '', 'autocomplete="address-level2"') +
+        '<div class="f"><label for="q_state">State</label><select id="q_state" data-k="state"><option value="">Choose</option>' + STATES.map(function (s) { return '<option' + (A.state === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></div>' +
+        input('zip', 'ZIP code', 'text', '', 'inputmode="numeric" maxlength="5" autocomplete="postal-code"') + '</div>'; } },
+    { t: function () { return 'Tell us about your first home.'; }, lead: 'You can add more homes later.',
+      body: function () { return input('home_name', 'Name for this home', 'text', '', 'placeholder="Example: Oak Street House"') + '<div class="row2">' + input('beds_total', 'How many beds in all?', 'number', '', 'min="0" inputmode="numeric"') + input('beds_open', 'How many are open now?', 'number', '', 'min="0" inputmode="numeric"') + '</div>' + input('rent', 'Rent per bed, each month', 'text', '', 'inputmode="decimal" placeholder="$750"'); } },
+    { t: function () { return 'Who do you serve?'; }, lead: 'This goes on your website and letters.', body: function () { return chips('serves', SERVES); } },
+    { t: function () { return 'What do residents get?'; }, lead: '', body: function () { return chips('includes', INCLUDES); } },
+    { t: function () { return 'What are your house rules?'; }, lead: '', body: function () { return chips('rules', RULES); } },
+    { t: function () { return 'Last step!'; }, lead: 'Two short questions, then hit Submit.',
+      body: function () { return input('area', 'What area are your homes in?', 'text', '', 'placeholder="Example: Jacksonville and Orange Park"') +
+        '<div class="f"><label for="q_story">Why did you start your homes? <span class="hint">(optional, one or two sentences)</span></label><textarea id="q_story" data-k="story" rows="4" placeholder="Example: I started Oak Street Homes after helping my uncle find a safe place to live.">' + val('story') + '</textarea><p class="hint" style="margin-top:6px">Tip: on a phone, tap the microphone on your keyboard and just talk.</p></div>' +
+        '<label class="agree"><input type="checkbox" id="q_agree"' + (A.agree ? ' checked' : '') + '><span>I understand my free trial lasts <b>7 days</b>. If I don\'t subscribe, my back office and its information are <b>deleted 2 days after the trial ends</b>.</span></label>'; }, last: true }
+  ];
+
+  function save() {
+    card.querySelectorAll('[data-k]').forEach(function (el) { A[el.dataset.k] = el.value.trim(); });
+    card.querySelectorAll('[data-chips]').forEach(function (g) { A[g.dataset.chips] = [].slice.call(g.querySelectorAll('[aria-pressed=true]')).map(function (b) { return b.dataset.c; }).join(','); });
+    var ag = document.getElementById('q_agree'); if (ag) A.agree = ag.checked;
+    try { sessionStorage.setItem('shobo_setup_' + token, JSON.stringify({ A: A, step: step })); } catch (e) {}
+  }
+  function check() {
+    var miss = [];
+    if (step === 0) { if (!A.business) miss.push('your business name'); if ((A.phone || '').replace(/\D/g, '').length < 10) miss.push('a phone number with area code'); if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(A.contact_email || '')) miss.push('an email people can use'); }
+    if (step === 1) { if (!A.city) miss.push('your city'); if (!A.state) miss.push('your state'); if (!/^\d{5}$/.test(A.zip || '')) miss.push('a 5-digit ZIP code'); }
+    if (step === STEPS.length - 1 && !A.agree) miss.push('a check in the box');
+    return miss.length ? 'Please add ' + miss.join(', ') + '.' : '';
+  }
+  function draw() {
+    var s = STEPS[step];
+    card.innerHTML = '<p class="steps">Step ' + (step + 1) + ' of ' + STEPS.length + '</p><div class="bar"><i style="width:' + Math.round((step + 1) / STEPS.length * 100) + '%"></i></div>' +
+      '<h1>' + s.t() + '</h1>' + (s.lead ? '<p class="lead">' + s.lead + '</p>' : '') + s.body() + '<p class="err" id="err" role="alert"></p>' +
+      '<div class="nav-btns">' + (step > 0 ? '<button type="button" class="btn btn-g" id="back">Back</button>' : '') + '<button type="button" class="btn btn-p" id="next">' + (s.last ? 'Submit' : 'Next') + '</button></div>';
+    card.querySelectorAll('.chip').forEach(function (b) { b.onclick = function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); }; });
+    var b = document.getElementById('back'); if (b) b.onclick = function () { save(); step--; draw(); window.scrollTo(0, 0); };
+    document.getElementById('next').onclick = function () { save(); var m = check(); if (m) { document.getElementById('err').textContent = m; return; } if (s.last) submit(); else { step++; draw(); window.scrollTo(0, 0); } };
+    var f = card.querySelector('input,select,textarea'); if (f && step > 0) f.focus();
+  }
+  function submit() {
+    var btn = document.getElementById('next'); btn.disabled = true; btn.textContent = 'Sending…';
+    fetch(API + '/api/setup/' + encodeURIComponent(token), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(A) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j.ok) { btn.disabled = false; btn.textContent = 'Submit'; document.getElementById('err').textContent = j.error || 'Something went wrong. Please try again.'; return; }
+        if (typeof gtag === 'function') gtag('event', 'setup_submitted');
+        show(j.status);
+      })
+      .catch(function () { btn.disabled = false; btn.textContent = 'Submit'; document.getElementById('err').textContent = 'We could not reach SHOBO. Check your internet and try again, or email hello@getshobo.com.'; });
+  }
+  var started = 0, poll;
+  function show(status, url) {
+    if (status === 'building') {
+      if (!started) started = Date.now();
+      card.innerHTML = '<div class="center"><div class="spin" aria-hidden="true"></div><h1>Building your back office&hellip;</h1><p class="lead">This takes about 3 minutes. You can stay here or close this page. We will email you your sign-in either way.</p><div class="bar" style="max-width:420px;margin:18px auto"><i id="pb" style="width:5%"></i></div><p class="hint" id="pt">Setting up your website and referral tools</p></div>';
+      var msgs = ['Setting up your website and referral tools', 'Adding your business details', 'Getting your homes and beds ready', 'Writing the words for your website', 'Almost done…'];
+      clearInterval(poll);
+      poll = setInterval(function () {
+        var p = Math.min(95, 5 + (Date.now() - started) / 1800);
+        var pb = document.getElementById('pb'); if (pb) pb.style.width = p + '%';
+        var pt = document.getElementById('pt'); if (pt) pt.textContent = msgs[Math.min(msgs.length - 1, Math.floor(p / 20))];
+      }, 1000);
+      var check = function () {
+        fetch(API + '/api/setup/' + encodeURIComponent(token)).then(function (r) { return r.json(); }).then(function (j) {
+          if (j.status && j.status !== 'building') { clearInterval(poll); show(j.status, j.url); } else setTimeout(check, 5000);
+        }).catch(function () { setTimeout(check, 8000); });
+      };
+      setTimeout(check, 5000);
+      return;
+    }
+    if (status === 'live' || status === 'paid') {
+      card.innerHTML = '<div class="center"><div class="big-ok" aria-hidden="true">&#10003;</div><h1>Your back office is ready!</h1><p class="lead">We just emailed your sign-in to <b>' + esc(A.email || '') + '</b>. Your password is in that email.</p>' +
+        (url ? '<p><a class="btn btn-p" style="display:inline-block;text-decoration:none;flex:none" href="' + esc(url) + '">Go to my sign-in page</a></p>' : '') +
+        '<div class="tip">Don\'t see the email? Check your <b>junk or spam</b> folder. Still nothing after 5 minutes? Email <a href="mailto:hello@getshobo.com">hello@getshobo.com</a>.</div></div>';
+      if (typeof gtag === 'function') gtag('event', 'backoffice_live');
+      return;
+    }
+    if (status === 'waitlist') { card.innerHTML = '<div class="center"><div class="big-ok" aria-hidden="true">&#10003;</div><h1>We got your answers!</h1><p class="lead">Lots of people are signing up right now, so a real person on our team will finish your setup. You will get your sign-in by email within 1 business day.</p></div>'; return; }
+    if (status === 'failed') { card.innerHTML = '<div class="center"><h1>Almost there</h1><p class="lead">Your setup hit a small bump on our side. A real person on our team is fixing it now, and you will get your sign-in by email soon. You don\'t need to do anything.</p><div class="tip">Questions? Email <a href="mailto:hello@getshobo.com">hello@getshobo.com</a>.</div></div>'; return; }
+  }
+
+  if (!token) { card.innerHTML = '<h1>Open the link from your email</h1><p class="lead">This page needs the special link we emailed you after you signed up. Didn\'t get it? Check your junk or spam folder, or email <a href="mailto:hello@getshobo.com">hello@getshobo.com</a>.</p><p><a class="btn btn-p" style="display:inline-block;text-decoration:none" href="/start/">Start a free trial</a></p>'; return; }
+  fetch(API + '/api/setup/' + encodeURIComponent(token)).then(function (r) { return r.json(); }).then(function (j) {
+    if (!j.ok) { card.innerHTML = '<h1>This link is not working</h1><p class="lead">' + esc(j.error || '') + '</p><p>Questions? Email <a href="mailto:hello@getshobo.com">hello@getshobo.com</a>.</p>'; return; }
+    first = j.first || ''; A = j.prefill || {}; A.email = j.email;
+    try { var saved = JSON.parse(sessionStorage.getItem('shobo_setup_' + token) || 'null'); if (saved) { A = Object.assign(A, saved.A); step = saved.step || 0; } } catch (e) {}
+    if (j.status === 'invited') draw(); else show(j.status, j.url);
+  }).catch(function () { card.innerHTML = '<h1>We could not reach SHOBO</h1><p class="lead">Check your internet and refresh this page. Still stuck? Email <a href="mailto:hello@getshobo.com">hello@getshobo.com</a>.</p>'; });
+})();
+</script>
+</body>
+</html>
