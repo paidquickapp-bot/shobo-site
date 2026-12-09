@@ -137,7 +137,7 @@ p{margin:0}
 .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
 .cell{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:12px;overflow:hidden;position:relative}
 .cell p{color:var(--ink-2);max-width:44ch}
-.cell .crop{margin:10px -28px -28px 0;border-top-left-radius:var(--r-sm);border:1px solid var(--line);border-right:0;border-bottom:0;overflow:hidden;box-shadow:var(--shadow)}
+.cell .crop{display:block;margin:10px -28px -28px 0;border-top-left-radius:var(--r-sm);border:1px solid var(--line);border-right:0;border-bottom:0;overflow:hidden;box-shadow:var(--shadow)}
 .c1{grid-column:span 4}.c2{grid-column:span 2;background:var(--navy);color:#fff;border-color:var(--navy)}
 .c2 p{color:#c3cfe8}
 .c2 li .i{color:#7fb0ff}
@@ -572,7 +572,7 @@ footer a{color:var(--ink-2)}
       <article class="cell c1 rise">
         <h3>Your referral sources, sorted</h3>
         <p>Every contact is grouped automatically: corrections, veterans, health care, homeless services, social services and community. Filter, download or mail a whole group in two clicks.</p>
-        <div class="crop"><img src="img/contacts.webp" width="1800" height="1125" loading="lazy" alt="Contacts page with buttons for each referral group and their counts"></div>
+        <a class="crop" href="img/tour-contacts.webp" target="_blank" rel="noopener" aria-label="Open the contacts screen full size"><img src="img/contacts-zoom.webp" width="1280" height="1120" loading="lazy" alt="Contacts page with buttons for each referral group and their counts, and the list of referral places"></a>
       </article>
       <article class="cell c2 rise">
         <h3>Outreach that runs itself</h3>
