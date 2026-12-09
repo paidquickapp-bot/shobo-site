@@ -1,3 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /welcome/
+Disallow: /guide/thanks.html
+
 Sitemap: https://getshobo.com/sitemap.xml
