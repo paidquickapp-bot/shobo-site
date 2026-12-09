@@ -2,5 +2,11 @@ User-agent: *
 Allow: /
 Disallow: /welcome/
 Disallow: /guide/thanks.html
+Disallow: /fb/
+Disallow: /yt/
+Disallow: /ig/
+Disallow: /tt/
+Disallow: /groups/
+Disallow: /email/
 
 Sitemap: https://getshobo.com/sitemap.xml
