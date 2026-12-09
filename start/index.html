@@ -17,7 +17,9 @@
 <meta property="og:image" content="https://getshobo.com/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%229%22 fill=%22%232563eb%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2218%22 fill=%22%23ffffff%22 text-anchor=%22middle%22%3ES%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
 @font-face{font-family:Geist;src:url(../fonts/Geist-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--ink:#0b1b3a;--ink-2:#3b4a68;--muted:#5f6e8a;--line:#e1e8f4;--accent:#2563eb;--accent-text:#1d4ed8;--soft:#eef4ff;--shadow:0 30px 70px -32px rgba(23,52,120,.35),0 2px 6px rgba(23,52,120,.08)}
@@ -149,7 +151,8 @@ footer a{color:var(--muted)}
     </aside>
   </main>
 </div>
-<footer><div class="wrap"><span>© 2026 SHOBO is a service of Clear Learning Solutions, LLC, North Charleston, South Carolina</span><span><a href="../terms.html">Terms</a> · <a href="../privacy.html">Privacy</a> · <a href="https://billing.stripe.com/p/login/14AcN6dbg5m9c1N8rFds400">Manage billing</a> · <a href="mailto:hello@getshobo.com">hello@getshobo.com</a></span></div></footer>
+<footer><div class="wrap"><span>&copy; <span class="yr">2026</span> SHOBO is a service of Clear Learning Solutions, LLC, North Charleston, South Carolina</span><span><a href="../">Home</a> · <a href="../#pricing">Pricing</a> · <a href="../terms.html">Terms</a> · <a href="../privacy.html">Privacy</a> · <a href="https://billing.stripe.com/p/login/14AcN6dbg5m9c1N8rFds400">Manage billing</a> · <a href="mailto:hello@getshobo.com">hello@getshobo.com</a></span></div></footer>
+<script>document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear()})</script>
 <script src="/js/attr.js" defer></script>
 </body>
 </html>
