@@ -66,12 +66,14 @@
       var name = /\/start\//.test(location.pathname) ? 'sign_up' : /\/welcome\//.test(location.pathname) ? 'checklist_signup' : 'generate_lead';
       if (name === 'generate_lead' && !once('ev_lead')) return;
       ev(name, Object.assign({ method: 'sender_form' }, p));
+      var em = root.querySelector('input[type=email]'), fn = root.querySelector('input[name=firstname]');
+      try { window.dispatchEvent(new CustomEvent('shobo:signup', { detail: { form: name, email: host.__email || (em ? em.value : ''), first: host.__first || (fn ? fn.value : ''), fields: host.__fields || {} } })); } catch (e) {}
     }
     root.addEventListener('click', function (e) {
       var b = e.target.closest && e.target.closest('button, input[type=submit]');
       if (!b || /×/.test(b.textContent)) return;
       var i = root.querySelector('input[type=email]');
-      if (i && /.+@.+\..+/.test(i.value)) { armed = true; clearTimeout(timer); timer = setTimeout(function () { armed = false; }, 15000); }
+      if (i && /.+@.+\..+/.test(i.value)) { var f0 = root.querySelector('input[name=firstname]'); host.__email = i.value; host.__first = f0 ? f0.value : ''; host.__fields = {}; root.querySelectorAll('input[name]').forEach(function (x) { if (x.type !== 'checkbox') host.__fields[x.name] = x.value; }); armed = true; clearTimeout(timer); timer = setTimeout(function () { armed = false; }, 15000); }
     }, true);
     new MutationObserver(done).observe(root, { childList: true, subtree: true, attributes: true });
   }
