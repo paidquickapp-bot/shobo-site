@@ -392,6 +392,7 @@ footer a{color:var(--ink-2)}
     <ul id="navlinks">
       <li><a href="#tour">Live demo</a></li>
       <li><a href="#features">Features</a></li>
+      <li><a href="#looks">Websites</a></li>
       <li><a href="#pricing">Pricing</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="guide/">Free guide</a></li>
@@ -606,6 +607,45 @@ footer a{color:var(--ink-2)}
   </div>
 </section>
 
+
+<section class="looks" id="looks">
+  <style>
+  .looks{padding:96px 0;background:var(--sunk)}
+  .looks .head{max-width:640px;margin:0 auto 32px;text-align:center}.looks .head p{color:var(--ink-2);font-size:1.1rem;margin:10px 0 0}
+  .looks .picks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 26px}
+  .looks .picks button{font:inherit;font-size:1rem;font-weight:550;padding:11px 18px;border-radius:999px;border:1px solid #cfd9ea;background:#fff;color:var(--ink);cursor:pointer}
+  .looks .picks button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .looks figure{margin:0 auto;max-width:1040px}.looks figure img{display:block;width:100%;height:auto}
+  .looks .cap{text-align:center;margin:18px 0 0;color:var(--ink-2)}.looks .cap b{color:var(--ink)}
+  .looks .note{text-align:center;color:var(--muted);font-size:.95rem;margin:8px 0 0}
+  </style>
+  <div class="wrap">
+    <div class="head rise">
+      <h2>A website that looks like a real business.</h2>
+      <p>Every plan includes a website for your homes. Pick one of five designer looks. Your homes, open beds and words fill in by themselves.</p>
+    </div>
+    <div class="picks rise" role="group" aria-label="Website looks">
+      <button type="button" aria-pressed="true" data-look="luxe" data-note="Cream, gold and black. Elegant and upscale.">Luxe</button>
+      <button type="button" aria-pressed="false" data-look="estate" data-note="Deep navy and brass. Grand and trusted.">Estate</button>
+      <button type="button" aria-pressed="false" data-look="serene" data-note="Soft sage and white. Calm and welcoming.">Serene</button>
+      <button type="button" aria-pressed="false" data-look="heritage" data-note="Ivory and terracotta. Warm and rooted.">Heritage</button>
+      <button type="button" aria-pressed="false" data-look="modern" data-note="Clean white with your brand color. Bold and simple.">Modern Classic</button>
+    </div>
+    <figure class="shot frame rise"><div class="bar" aria-hidden="true"><span></span><span></span><span></span></div><img id="lookImg" src="img/look-luxe.webp" width="1200" height="833" loading="lazy" alt="Sample operator website in the Luxe look"></figure>
+    <p class="cap" id="lookCap" aria-live="polite"><b>Luxe:</b> Cream, gold and black. Elegant and upscale.</p>
+    <p class="note">Sample website for a pretend operator. Add photos of your homes and it looks even better. Change your look any time.</p>
+  </div>
+  <script>
+  (function () {
+    var btns = document.querySelectorAll('.looks [data-look]'), img = document.getElementById('lookImg'), cap = document.getElementById('lookCap');
+    btns.forEach(function (b) { new Image().src = 'img/look-' + b.dataset.look + '.webp'; b.addEventListener('click', function () {
+      btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      img.src = 'img/look-' + b.dataset.look + '.webp'; img.alt = 'Sample operator website in the ' + b.textContent + ' look';
+      cap.innerHTML = '<b>' + b.textContent + ':</b> ' + b.dataset.note;
+    }); });
+  })();
+  </script>
+</section>
 
 <section class="compare" id="compare">
   <div class="wrap">
