@@ -847,7 +847,8 @@ document.documentElement.classList.add('js');
   // (that pushes the section down and the page would stop in the wrong place).
   const offset = () => (document.getElementById('nav')?.offsetHeight || 72) + 12;
   const land = (el, smooth) => window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - offset(), behavior: smooth ? 'smooth' : 'instant' });
-  const settle = el => { [500, 1000, 1700, 2600].forEach(ms => setTimeout(() => { if (Math.abs(el.getBoundingClientRect().top - offset()) > 6) land(el, false); }, ms)); };
+  let userMoved = false; ['wheel', 'touchstart', 'keydown'].forEach(t => addEventListener(t, () => { userMoved = true; }, { passive: true }));
+  const settle = el => { userMoved = false; [500, 1000, 1700, 2600].forEach(ms => setTimeout(() => { if (!userMoved && Math.abs(el.getBoundingClientRect().top - offset()) > 6) land(el, false); }, ms)); };
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]'); if (!a || a.getAttribute('href').length < 2) return;
     const el = document.getElementById(a.getAttribute('href').slice(1)); if (!el) return;
