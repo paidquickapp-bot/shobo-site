@@ -843,6 +843,17 @@ document.documentElement.classList.add('js');
   const nav = document.getElementById('nav'), btn = document.getElementById('menuBtn');
   btn.addEventListener('click', () => { const o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
   document.getElementById('navlinks').addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); btn.setAttribute('aria-expanded', false); } });
+  // Menu links: land exactly on the section, even if pictures above it finish loading during the scroll
+  // (that pushes the section down and the page would stop in the wrong place).
+  const offset = () => (document.getElementById('nav')?.offsetHeight || 72) + 12;
+  const land = (el, smooth) => window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - offset(), behavior: smooth ? 'smooth' : 'instant' });
+  const settle = el => { [500, 1000, 1700, 2600].forEach(ms => setTimeout(() => { if (Math.abs(el.getBoundingClientRect().top - offset()) > 6) land(el, false); }, ms)); };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a || a.getAttribute('href').length < 2) return;
+    const el = document.getElementById(a.getAttribute('href').slice(1)); if (!el) return;
+    e.preventDefault(); history.pushState(null, '', a.getAttribute('href')); land(el, true); settle(el);
+  });
+  if (location.hash.length > 1) { const el = document.getElementById(location.hash.slice(1)); if (el) addEventListener('load', () => { land(el, false); settle(el); }); }
 })();
 </script>
 <script>document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear()})</script>
