@@ -70,12 +70,23 @@
       try { window.dispatchEvent(new CustomEvent('shobo:signup', { detail: { form: name, email: host.__email || (em ? em.value : ''), first: host.__first || (fn ? fn.value : ''), fields: host.__fields || {} } })); } catch (e) {}
     }
     root.addEventListener('click', function (e) {
-      var b = e.target.closest && e.target.closest('button, input[type=submit]');
+      var b = e.target.closest && e.target.closest('button, input[type=submit], a.sender-block-button, .sender-block-button');
       if (!b || /×/.test(b.textContent)) return;
       var i = root.querySelector('input[type=email]');
       if (i && /.+@.+\..+/.test(i.value)) { var f0 = root.querySelector('input[name=firstname]'); host.__email = i.value; host.__first = f0 ? f0.value : ''; host.__fields = {}; root.querySelectorAll('input[name]').forEach(function (x) { if (x.type !== 'checkbox') host.__fields[x.name] = x.value; }); armed = true; clearTimeout(timer); timer = setTimeout(function () { armed = false; }, 15000); }
     }, true);
-    new MutationObserver(done).observe(root, { childList: true, subtree: true, attributes: true });
+    // If Sender's form fails (for example "Not found" while Sender reviews the account), the trial
+    // still goes to the setup robot so nobody is lost.
+    function failed() {
+      if (fired || !armed || emailGone()) return;
+      var t = root.textContent || '';
+      if (!/not found|something went wrong|try again later|error/i.test(t)) return;
+      if (!/\/start\//.test(location.pathname)) return;
+      fired = true;
+      ev('sign_up', Object.assign({ method: 'robot_fallback' }, p));
+      try { window.dispatchEvent(new CustomEvent('shobo:signup', { detail: { form: 'sign_up', email: host.__email || '', first: host.__first || '', fields: host.__fields || {}, fallback: true } })); } catch (e) {}
+    }
+    new MutationObserver(function () { done(); setTimeout(failed, 300); }).observe(root, { childList: true, subtree: true, attributes: true, characterData: true });
   }
   var tries = 0, iv = setInterval(function () {
     document.querySelectorAll('.sender-form-v2').forEach(watchForm);
