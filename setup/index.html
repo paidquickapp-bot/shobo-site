@@ -165,7 +165,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:4px solid #
     if (status === 'failed') { card.innerHTML = '<div class="center"><h1>Almost there</h1><p class="lead">Your setup hit a small bump on our side. A real person on our team is fixing it now, and you will get your sign-in by email soon. You don\'t need to do anything.</p><div class="tip">Questions? Email <a href="mailto:hello@getshobo.com">hello@getshobo.com</a>.</div></div>'; return; }
   }
 
-  if (!token) { card.innerHTML = '<h1>Open the link from your email</h1><p class="lead">This page needs the special link we emailed you after you signed up. Didn\'t get it? Check your junk or spam folder, or email <a href="mailto:hello@getshobo.com">hello@getshobo.com</a>.</p><p><a class="btn btn-p" style="display:inline-block;text-decoration:none" href="/start/">Start a free trial</a></p>'; return; }
+  if (!token) { card.innerHTML = '<h1>Open the link from your email</h1><p class="lead">This page needs the special link we emailed you after you signed up. Didn\'t get it? Check your junk or spam folder, or email <a href="mailto:hello@getshobo.com">hello@getshobo.com</a>.</p><p><a class="btn btn-p" style="display:inline-block;text-decoration:none" href="/start/">Start a trial</a></p>'; return; }
   fetch(API + '/api/setup/' + encodeURIComponent(token)).then(function (r) { return r.json(); }).then(function (j) {
     if (!j.ok) { card.innerHTML = '<h1>This link is not working</h1><p class="lead">' + esc(j.error || '') + '</p><p>Questions? Email <a href="mailto:hello@getshobo.com">hello@getshobo.com</a>.</p>'; return; }
     first = j.first || ''; A = j.prefill || {}; A.email = j.email;
