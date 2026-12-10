@@ -84,7 +84,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:4px solid #
     { t: function () { return 'Last step!'; }, lead: 'Two short questions, then hit Submit.',
       body: function () { return input('area', 'What area are your homes in?', 'text', '', 'placeholder="Example: Jacksonville and Orange Park"') +
         '<div class="f"><label for="q_story">Why did you start your homes? <span class="hint">(optional, one or two sentences)</span></label><textarea id="q_story" data-k="story" rows="4" placeholder="Example: I started Oak Street Homes after helping my uncle find a safe place to live.">' + val('story') + '</textarea><p class="hint" style="margin-top:6px">Tip: on a phone, tap the microphone on your keyboard and just talk.</p></div>' +
-        '<label class="agree"><input type="checkbox" id="q_agree"' + (A.agree ? ' checked' : '') + '><span>I understand my free trial lasts <b>7 days</b>. If I don\'t subscribe, my back office and its information are <b>deleted 2 days after the trial ends</b>.</span></label>'; }, last: true }
+        '<label class="agree"><input type="checkbox" id="q_agree"' + (A.agree ? ' checked' : '') + '><span>I understand my free trial lasts <b>14 days</b>. If I don\'t subscribe, my back office and its information are <b>deleted 2 days after the trial ends</b>.</span></label>'; }, last: true }
   ];
 
   function save() {
