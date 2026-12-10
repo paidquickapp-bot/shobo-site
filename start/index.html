@@ -176,7 +176,7 @@ footer a{color:var(--muted)}
   <div class="in">
     <div class="ok" aria-hidden="true">&#10003;</div>
     <h2 id="sdTitle">You're in<span id="sdName"></span>! Let's build your website.</h2>
-    <p>Answer a few short questions about your homes. It takes about 5 minutes. When you hit <b>Submit</b>, your website and back office are ready in about 3 minutes.</p>
+    <p>Answer 3 short questions about your business. It takes about 2 minutes. When you hit <b>Submit</b>, your back office is ready in about 3 minutes. You set up your website later, inside your back office.</p>
     <a class="sd-go" id="sdGo" href="#" aria-disabled="true">Getting your setup ready&hellip;</a>
     <button type="button" class="sd-later" id="sdLater" disabled>Email me the link. I'll do it later.</button>
     <p class="sd-msg" id="sdMsg" role="status" aria-live="polite"></p>
@@ -231,7 +231,7 @@ footer a{color:var(--muted)}
         if (typeof gtag === 'function') gtag('event', 'setup_email_later');
         later.textContent = 'Sent!';
         msg.className = 'sd-msg ok-msg';
-        msg.innerHTML = 'We emailed your setup link to <b>' + (j.email || email) + '</b>. Look for <b>&ldquo;Your SHOBO setup: answer a few questions.&rdquo;</b> Check your junk or spam folder too. Nothing after 5 minutes? Email <a href="mailto:hello@getshobo.com">hello@getshobo.com</a>.';
+        msg.innerHTML = 'We emailed your setup link to <b>' + (j.email || email) + '</b>. Look for <b>&ldquo;Your SHOBO setup: answer 3 quick questions.&rdquo;</b> Check your junk or spam folder too. Nothing after 5 minutes? Email <a href="mailto:hello@getshobo.com">hello@getshobo.com</a>.';
       })
       .catch(function () { later.disabled = false; later.textContent = "Email me the link. I'll do it later."; msg.className = 'sd-msg err-msg'; msg.textContent = 'That did not go through. Please try again, or click Start my setup now.'; });
   });
