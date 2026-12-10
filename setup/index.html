@@ -60,9 +60,6 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:4px solid #
   var API = 'https://shobo-setup.onrender.com';
   var token = new URLSearchParams(location.search).get('t') || '';
   var card = document.getElementById('card'), A = {}, step = 0, first = '';
-  var SERVES = { men: 'Men', women: 'Women', seniors: 'Seniors', veterans: 'Veterans', reentry: 'People coming home from prison or jail', recovery: 'People in recovery', workers: 'Working adults', fixed: 'People on SSI, SSDI or a fixed income', young: 'Young adults starting out' };
-  var INCLUDES = { utilities: 'Utilities included', wifi: 'Wi-Fi included', laundry: 'Laundry in the home', furnished: 'Furnished rooms', private: 'Private rooms available', shared: 'Shared rooms at a lower price', kitchen: 'Full kitchen', bus: 'Near a bus line', parking: 'Parking', help: 'Help with ID, benefits and jobs', rides: 'Rides to work and appointments' };
-  var RULES = { sober: 'Drug and alcohol free', curfew: 'Curfew at night', guests: 'No overnight guests', income: 'Must have income to pay rent', smoking: 'No smoking inside', chores: 'Everyone helps with chores', respect: 'Respect your housemates' };
   var STATES = 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ');
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function val(k) { return esc(A[k] || ''); }
@@ -76,14 +73,9 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:4px solid #
       body: function () { return input('street', 'Street address', 'text', '(optional)', 'autocomplete="address-line1"') + '<div class="row3">' + input('city', 'City', 'text', '', 'autocomplete="address-level2"') +
         '<div class="f"><label for="q_state">State</label><select id="q_state" data-k="state"><option value="">Choose</option>' + STATES.map(function (s) { return '<option' + (A.state === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></div>' +
         input('zip', 'ZIP code', 'text', '', 'inputmode="numeric" maxlength="5" autocomplete="postal-code"') + '</div>'; } },
-    { t: function () { return 'Tell us about your first home.'; }, lead: 'You can add more homes later.',
-      body: function () { return input('home_name', 'Name for this home', 'text', '', 'placeholder="Example: Oak Street House"') + '<div class="row2">' + input('beds_total', 'How many beds in all?', 'number', '', 'min="0" inputmode="numeric"') + input('beds_open', 'How many are open now?', 'number', '', 'min="0" inputmode="numeric"') + '</div>' + input('rent', 'Rent per bed, each month', 'text', '', 'inputmode="decimal" placeholder="$750"'); } },
-    { t: function () { return 'Who do you serve?'; }, lead: 'This goes on your website and letters.', body: function () { return chips('serves', SERVES); } },
-    { t: function () { return 'What do residents get?'; }, lead: '', body: function () { return chips('includes', INCLUDES); } },
-    { t: function () { return 'What are your house rules?'; }, lead: '', body: function () { return chips('rules', RULES); } },
-    { t: function () { return 'Last step!'; }, lead: 'Two short questions, then hit Submit.',
-      body: function () { return input('area', 'What area are your homes in?', 'text', '', 'placeholder="Example: Jacksonville and Orange Park"') +
-        '<div class="f"><label for="q_story">Why did you start your homes? <span class="hint">(optional, one or two sentences)</span></label><textarea id="q_story" data-k="story" rows="4" placeholder="Example: I started Oak Street Homes after helping my uncle find a safe place to live.">' + val('story') + '</textarea><p class="hint" style="margin-top:6px">Tip: on a phone, tap the microphone on your keyboard and just talk.</p></div>' +
+    { t: function () { return 'Last step! Tell us about your first home.'; }, lead: 'You can add more homes later.',
+      body: function () { return input('home_name', 'Name for this home', 'text', '', 'placeholder="Example: Oak Street House"') + '<div class="row2">' + input('beds_total', 'How many beds in all?', 'number', '', 'min="0" inputmode="numeric"') + input('beds_open', 'How many are open now?', 'number', '', 'min="0" inputmode="numeric"') + '</div>' + input('rent', 'Rent per bed, each month', 'text', '', 'inputmode="decimal" placeholder="$750"') +
+        '<p class="tip" style="margin:4px 0 16px">&#127968; <b>Your website comes later, at your own pace.</b> We start it for you with sample photos. Inside your back office, tap <b>Set up my website</b> whenever you are ready.</p>' +
         '<label class="agree"><input type="checkbox" id="q_agree"' + (A.agree ? ' checked' : '') + '><span>I understand my free trial lasts <b>14 days</b>. If I don\'t subscribe, my back office and its information are <b>deleted 2 days after the trial ends</b>.</span></label>'; }, last: true }
   ];
 
