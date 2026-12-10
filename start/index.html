@@ -81,9 +81,17 @@ footer a{color:var(--muted)}
 .sdlg .ok{width:56px;height:56px;border-radius:50%;background:#e7f6ee;color:#15803d;display:grid;place-items:center;font-size:30px;font-weight:800;margin-bottom:12px}
 .sdlg h2{margin:0 0 10px;font-size:1.6rem;line-height:1.2;text-transform:none;letter-spacing:-.01em;color:#14202b;font-weight:700}
 .sdlg ol{margin:12px 0 14px;padding-left:1.3em}.sdlg li{margin:6px 0}
-.sdlg .help{background:#f3f7fd;border-radius:14px;padding:12px 14px;font-size:1rem}
+.sdlg .help{background:#f3f7fd;border-radius:14px;padding:12px 14px;font-size:1rem;margin-top:16px}
 .sdlg .help a{color:#1d4ed8;font-weight:700}
-.sdlg button{margin-top:16px;width:100%;font:inherit;font-weight:700;font-size:1.05rem;background:#1d4ed8;color:#fff;border:0;border-radius:999px;padding:14px;cursor:pointer}
+.sdlg button{border:0;cursor:pointer;font:inherit}
+.sdlg .sd-go{display:block;text-align:center;margin-top:16px;width:100%;font:inherit;font-weight:700;font-size:1.12rem;background:#1d4ed8;color:#fff;border-radius:999px;padding:16px;text-decoration:none}
+.sdlg .sd-go[aria-disabled]{background:#9db4e8;cursor:wait}
+.sdlg .sd-later{margin-top:10px;width:100%;font:inherit;font-weight:650;font-size:1rem;background:#fff;color:#1d4ed8;border:2px solid #c7d3e6;border-radius:999px;padding:13px;cursor:pointer}
+.sdlg .sd-later:disabled{color:#7a8aa3;cursor:default}
+.sdlg .sd-msg{margin:12px 0 0;font-size:1rem}.sdlg .ok-msg{color:#14532d}.sdlg .err-msg{color:#b42318}
+.sdlg .sd-msg a{color:#1d4ed8;font-weight:700}
+.sdlg .sd-close{margin-top:14px;background:none;color:#5f6e8a;font-weight:600;font-size:.95rem;padding:6px;width:auto;display:block;margin-left:auto;margin-right:auto}
+
 </style>
 <script>
   (function (s, e, n, d, er) {
@@ -167,33 +175,66 @@ footer a{color:var(--muted)}
 <dialog class="sdlg" id="signupDone" aria-labelledby="sdTitle">
   <div class="in">
     <div class="ok" aria-hidden="true">&#10003;</div>
-    <h2 id="sdTitle">You're in<span id="sdName"></span>! Check your email.</h2>
-    <p>We just sent an email to <b id="sdEmail">you</b>.</p>
-    <ol>
-      <li>Open the email from <b>SHOBO</b>.</li>
-      <li>Click the button and answer a few short questions about your homes. We use them to build your website and back office.</li>
-      <li>Hit <b>Submit</b>. In about 3 minutes you'll get a second email with your sign-in.</li>
-    </ol>
-    <p class="help">Don't see it? Check your <b>junk or spam</b> folder. Still nothing after 5 minutes? Email us at <a href="mailto:hello@getshobo.com?subject=I%20did%20not%20get%20my%20SHOBO%20setup%20email">hello@getshobo.com</a> and we'll help right away.</p>
-    <button type="button" id="sdClose" autofocus>Got it</button>
+    <h2 id="sdTitle">You're in<span id="sdName"></span>! Let's build your website.</h2>
+    <p>Answer a few short questions about your homes. It takes about 5 minutes. When you hit <b>Submit</b>, your website and back office are ready in about 3 minutes.</p>
+    <a class="sd-go" id="sdGo" href="#" aria-disabled="true">Getting your setup ready&hellip;</a>
+    <button type="button" class="sd-later" id="sdLater" disabled>Email me the link. I'll do it later.</button>
+    <p class="sd-msg" id="sdMsg" role="status" aria-live="polite"></p>
+    <p class="help">Questions? Email <a href="mailto:hello@getshobo.com">hello@getshobo.com</a>.</p>
+    <button type="button" class="sd-close" id="sdClose" aria-label="Close">Close</button>
   </div>
 </dialog>
 <script>
 (function () {
-  var d = document.getElementById('signupDone');
+  var API = 'https://shobo-setup.onrender.com'; // the setup robot
+  var d = document.getElementById('signupDone'), go = document.getElementById('sdGo'), later = document.getElementById('sdLater'), msg = document.getElementById('sdMsg');
+  var token = '', email = '';
+  function ready(url) {
+    token = (/[?&]t=([^&]+)/.exec(url) || [])[1] || '';
+    go.href = url; go.removeAttribute('aria-disabled'); go.textContent = 'Start my setup now';
+    later.disabled = false;
+  }
+  function offline() {
+    // the robot could not be reached: fall back to email so nobody is stuck
+    go.style.display = 'none'; later.style.display = 'none';
+    msg.className = 'sd-msg ok-msg';
+    msg.innerHTML = 'We are emailing your setup link to <b>' + (email || 'you') + '</b>. Check your junk or spam folder too. Nothing after 5 minutes? Email <a href="mailto:hello@getshobo.com">hello@getshobo.com</a>.';
+  }
+  function tellRobot(det) {
+    var f = det.fields || {};
+    email = det.email || '';
+    var body = { email: email, first: f.firstname || det.first || '', last: f.lastname || '', phone: f.phone || '', business: f['{$business_name}'] || '', zip: f['{$zip_code}'] || '', deliver: 'link' };
+    var tries = 0;
+    (function attempt() {
+      fetch(API + '/api/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (j.ok && j.setupUrl) return ready(j.setupUrl);
+          if (j.ok) { body.deliver = ''; return offline(); } // already set up or building: the robot emails them
+          throw new Error(j.error || 'failed');
+        })
+        .catch(function () { if (++tries < 3) setTimeout(attempt, 2500); else { body.deliver = ''; fetch(API + '/api/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true }).catch(function () {}); offline(); } });
+    })();
+  }
   function show(det) {
     if (!d || d.open) return;
     if (det && det.first) document.getElementById('sdName').textContent = ', ' + det.first.split(' ')[0];
-    if (det && det.email) document.getElementById('sdEmail').textContent = det.email;
     if (d.showModal) d.showModal(); else d.setAttribute('open', '');
   }
-  var API = 'https://shobo-setup.onrender.com'; // the setup robot
-  function tellRobot(det) {
-    var f = det.fields || {};
-    var body = { email: det.email, first: f.firstname || det.first || '', last: f.lastname || '', phone: f.phone || '', business: f['{$business_name}'] || '', zip: f['{$zip_code}'] || '' };
-    var go = function (n) { fetch(API + '/api/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true }).catch(function () { if (n < 2) setTimeout(function () { go(n + 1); }, 3000); }); };
-    if (body.email) go(0);
-  }
+  go.addEventListener('click', function (e) { if (go.getAttribute('aria-disabled')) { e.preventDefault(); return; } if (typeof gtag === 'function') gtag('event', 'setup_start_now'); });
+  later.addEventListener('click', function () {
+    later.disabled = true; later.textContent = 'Sending…';
+    fetch(API + '/api/signup/email-link', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: token }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j.ok) throw new Error(j.error);
+        if (typeof gtag === 'function') gtag('event', 'setup_email_later');
+        later.textContent = 'Sent!';
+        msg.className = 'sd-msg ok-msg';
+        msg.innerHTML = 'We emailed your setup link to <b>' + (j.email || email) + '</b>. Look for <b>&ldquo;Your SHOBO setup: answer a few questions.&rdquo;</b> Check your junk or spam folder too. Nothing after 5 minutes? Email <a href="mailto:hello@getshobo.com">hello@getshobo.com</a>.';
+      })
+      .catch(function () { later.disabled = false; later.textContent = "Email me the link. I'll do it later."; msg.className = 'sd-msg err-msg'; msg.textContent = 'That did not go through. Please try again, or click Start my setup now.'; });
+  });
   window.addEventListener('shobo:signup', function (e) { if (!e.detail || e.detail.form === 'sign_up') { tellRobot(e.detail || {}); show(e.detail); } });
   document.getElementById('sdClose').onclick = function () { d.close ? d.close() : d.removeAttribute('open'); };
 })();
