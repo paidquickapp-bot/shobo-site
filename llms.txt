@@ -1,0 +1,23 @@
+# SHOBO (Shared Housing Operator Back Office)
+
+> SHOBO is web software for independent shared housing operators (sober living, independent living, reentry and transitional housing, and homes for anyone who needs a stable place to live). It helps operators fill beds and run their homes: it finds referral sources near any ZIP code from public lists, mails letters and postcards the operator approves, sends follow-up emails, includes a website for the operator's homes with live open beds, and tracks applicants, residents, rent, deposits and signed documents. SHOBO is a service of Clear Learning Solutions, LLC, North Charleston, South Carolina.
+
+Pricing: founding members (first 25) pay $99 a month with no setup fee for as long as they stay; regular price $149 a month plus $99 setup. 14-day trial for $5, credited to the first month. 30-day money-back guarantee. Letters and postcards $1.25 each. SHOBO does not do clinical records or insurance billing.
+
+## Main pages
+- [Home](https://getshobo.com/): features, pricing, demo and FAQ
+- [Start a trial](https://getshobo.com/start/)
+- [Sober living software](https://getshobo.com/sober-living-software/)
+- [Independent living software](https://getshobo.com/independent-living-software/)
+- [Reentry housing software](https://getshobo.com/reentry-housing-software/)
+
+## Guides
+- [How to fill empty beds in shared housing](https://getshobo.com/fill-empty-beds/)
+- [Who sends residents: referral sources](https://getshobo.com/referral-sources/)
+- [How to market a sober living home](https://getshobo.com/sober-living-marketing/)
+- [Sober living software prices compared (2026)](https://getshobo.com/sober-living-software-comparison/)
+- [Sobriety Hub alternative](https://getshobo.com/sobriety-hub-alternative/)
+- [One Step alternative](https://getshobo.com/one-step-alternative/)
+- [Free guide: The Full House Playbook](https://getshobo.com/guide/)
+
+Contact: hello@getshobo.com
