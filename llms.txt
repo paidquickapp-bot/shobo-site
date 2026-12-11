@@ -10,6 +10,9 @@ Pricing: founding members (first 25) pay $99 a month with no setup fee for as lo
 - [Sober living software](https://getshobo.com/sober-living-software/)
 - [Independent living software](https://getshobo.com/independent-living-software/)
 - [Reentry housing software](https://getshobo.com/reentry-housing-software/)
+- [Shared housing software](https://getshobo.com/shared-housing-software/)
+- [Transitional housing software](https://getshobo.com/transitional-housing-software/)
+- [Halfway house software](https://getshobo.com/halfway-house-software/)
 
 ## Features
 - [All features](https://getshobo.com/features/)
@@ -21,6 +24,8 @@ Pricing: founding members (first 25) pay $99 a month with no setup fee for as lo
 ## Guides
 - [How to fill empty beds in shared housing](https://getshobo.com/fill-empty-beds/)
 - [Who sends residents: referral sources](https://getshobo.com/referral-sources/)
+- [How to fill an independent living home](https://getshobo.com/independent-living-marketing/)
+- [How to get reentry housing referrals](https://getshobo.com/reentry-housing-referrals/)
 - [How to market a sober living home](https://getshobo.com/sober-living-marketing/)
 - [Sober living software prices compared (2026)](https://getshobo.com/sober-living-software-comparison/)
 - [Sobriety Hub alternative](https://getshobo.com/sobriety-hub-alternative/)
