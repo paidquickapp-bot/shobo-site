@@ -11,6 +11,13 @@ Pricing: founding members (first 25) pay $99 a month with no setup fee for as lo
 - [Independent living software](https://getshobo.com/independent-living-software/)
 - [Reentry housing software](https://getshobo.com/reentry-housing-software/)
 
+## Features
+- [All features](https://getshobo.com/features/)
+- [Referral source finder](https://getshobo.com/features/referral-source-finder/)
+- [Letters and postcards](https://getshobo.com/features/letters-and-postcards/)
+- [Website with live open beds](https://getshobo.com/features/open-beds-website/)
+- [Applicant tracking](https://getshobo.com/features/applicant-tracking/)
+
 ## Guides
 - [How to fill empty beds in shared housing](https://getshobo.com/fill-empty-beds/)
 - [Who sends residents: referral sources](https://getshobo.com/referral-sources/)
