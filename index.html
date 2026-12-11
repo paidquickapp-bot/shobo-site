@@ -382,6 +382,13 @@ footer a{color:var(--ink-2)}
 }
 .mbar{display:none}
 @media (max-width:760px){.mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:25;display:flex;justify-content:center;align-items:center;gap:10px;padding:14px 18px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none;box-shadow:0 14px 30px -10px rgba(37,99,235,.7)}.mbar span{font-weight:450;opacity:.85;font-size:.9rem}body{padding-bottom:80px}.help{bottom:84px!important}}
+.kinds{padding:72px 0}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:26px}
+.kgrid a{display:block;border:1px solid var(--line);border-radius:16px;padding:22px;text-decoration:none;color:var(--ink);background:var(--surface);transition:border-color .2s,box-shadow .2s}
+.kgrid a:hover{border-color:var(--accent);box-shadow:0 6px 20px rgba(37,99,235,.08)}
+.kgrid b{display:block;font-size:1.08rem;color:var(--accent-text)}
+.kgrid span{display:block;color:var(--muted);margin-top:6px;font-size:.95rem}
+.klearn{margin-top:22px;color:var(--ink-2)}.klearn a{color:var(--accent-text)}
 </style>
 </head>
 <body>
@@ -651,7 +658,7 @@ footer a{color:var(--ink-2)}
 <section class="compare" id="compare">
   <div class="wrap">
     <h2 class="rise">Other tools run the house. SHOBO fills it.</h2>
-    <p class="lead rise">House-management apps track rent, chores and drug tests once residents arrive. SHOBO also finds the people who send you residents, and keeps in touch with them.</p>
+    <p class="lead rise">House-management apps track rent, chores and drug tests once residents arrive. SHOBO also finds the <a href="referral-sources/">people who send you residents</a>, and keeps in touch with them.</p>
     <div class="rise" style="overflow-x:auto">
       <table class="ctable">
         <thead><tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col" class="c us">SHOBO</th><th scope="col" class="c">Typical house-management app</th></tr></thead>
@@ -668,6 +675,19 @@ footer a{color:var(--ink-2)}
         </tbody>
       </table>
     </div>
+  </div>
+</section>
+
+<section class="kinds" id="kinds">
+  <div class="wrap">
+    <h2 class="rise">Built for your kind of home.</h2>
+    <p class="lead rise">Pick the kind of home you run to see how SHOBO fits it.</p>
+    <div class="kgrid rise">
+      <a href="sober-living-software/"><b>Sober living software</b><span>Fill beds through treatment programs and recovery referrals, and keep house rules, rent and incidents in one place.</span></a>
+      <a href="independent-living-software/"><b>Independent living software</b><span>For independent living and shared housing owners: find referral sources by ZIP and show open beds live.</span></a>
+      <a href="reentry-housing-software/"><b>Reentry housing software</b><span>Stay in front of prison and jail case managers and never lose a release-plan application.</span></a>
+    </div>
+    <p class="klearn rise">Free guides: <a href="fill-empty-beds/">How to fill empty beds in shared housing</a> &middot; <a href="referral-sources/">Who sends residents: referral sources</a> &middot; <a href="resources/">All resources</a></p>
   </div>
 </section>
 
@@ -772,7 +792,7 @@ footer a{color:var(--ink-2)}
 <footer>
   <div class="wrap">
     <span>&copy; <span class="yr">2026</span> SHOBO is a service of Clear Learning Solutions, LLC, North Charleston, South Carolina</span>
-    <span><a href="resources/">Resources</a> &nbsp; <a href="fill-empty-beds/">How to fill empty beds</a> &nbsp; <a href="independent-living-software/">Independent living software</a> &nbsp; <a href="sober-living-software/">Sober living software</a> &nbsp; <a href="reentry-housing-software/">Reentry housing software</a> &nbsp; <a href="guide/">Free guide: The Full House Playbook</a> &nbsp; <a href="https://www.youtube.com/@IndependentLivingOwnersHub" target="_blank" rel="noopener">YouTube</a> &nbsp; <a href="terms.html">Terms</a> &nbsp; <a href="privacy.html">Privacy</a> &nbsp; <a href="login.html">Log in</a> &nbsp; <a href="https://billing.stripe.com/p/login/14AcN6dbg5m9c1N8rFds400">Manage billing</a> &nbsp; <a href="mailto:hello@getshobo.com">hello@getshobo.com</a></span>
+    <span><a href="resources/">Resources</a> &nbsp; <a href="fill-empty-beds/">How to fill empty beds</a> &nbsp; <a href="independent-living-software/">Independent living software</a> &nbsp; <a href="sober-living-software/">Sober living software</a> &nbsp; <a href="reentry-housing-software/">Reentry housing software</a> &nbsp; <a href="referral-sources/">Referral sources</a> &nbsp; <a href="guide/">Free guide: The Full House Playbook</a> &nbsp; <a href="https://www.youtube.com/@IndependentLivingOwnersHub" target="_blank" rel="noopener">YouTube</a> &nbsp; <a href="terms.html">Terms</a> &nbsp; <a href="privacy.html">Privacy</a> &nbsp; <a href="login.html">Log in</a> &nbsp; <a href="https://billing.stripe.com/p/login/14AcN6dbg5m9c1N8rFds400">Manage billing</a> &nbsp; <a href="mailto:hello@getshobo.com">hello@getshobo.com</a></span>
   </div>
 </footer>
 <a class="mbar" href="start/">Start your trial <span>14 days, $5</span></a>
