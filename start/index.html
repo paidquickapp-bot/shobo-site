@@ -241,5 +241,14 @@ footer a{color:var(--muted)}
   document.getElementById('sdClose').onclick = function () { d.close ? d.close() : d.removeAttribute('open'); };
 })();
 </script>
+<script>
+// The Sender form's button says "free trial"; the trial is $5. Relabel it as soon as Sender draws the form.
+(function () {
+  var label = 'Start my 14-day trial ($5)';
+  function fix() { document.querySelectorAll('.sform button, .sform input[type=submit]').forEach(function (b) {
+    if (b.tagName === 'INPUT') { if (b.value !== label) b.value = label; } else if (/free trial/i.test(b.textContent)) b.textContent = label; }); }
+  new MutationObserver(fix).observe(document.documentElement, { childList: true, subtree: true }); fix();
+})();
+</script>
 </body>
 </html>
