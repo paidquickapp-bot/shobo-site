@@ -51,7 +51,7 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a');
     if (!a) return;
-    if (a.href.indexOf('buy.stripe.com') > -1) ev('begin_checkout', Object.assign({ currency: 'USD', value: 149 }, p));
+    if (a.href.indexOf('buy.stripe.com') > -1) ev('begin_checkout', Object.assign({ currency: 'USD', value: 99 }, p));
     else if (a.href.indexOf('calendar.google.com') > -1) ev('schedule_demo', p);
   }, true);
 
