@@ -10,3 +10,5 @@ Disallow: /groups/
 Disallow: /email/
 
 Sitemap: https://getshobo.com/sitemap.xml
+
+Disallow: /media/
